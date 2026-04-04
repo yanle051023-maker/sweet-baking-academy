@@ -3,906 +3,929 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>甜蜜烘焙学院 · 世界甜品大师课</title>
+<title>🍰 甜蜜烘焙学院 - 世界甜品大师课</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;background:#FFF8F0;color:#5D4037;min-height:100vh;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;width:100%;height:100%;object-fit:cover}
+:root{
+  --pink:#f8a4b8;--pink-light:#fce4ec;--pink-dark:#e91e63;
+  --cream:#fff8f0;--cream-dark:#f5e6d3;
+  --mint:#a8e6cf;--mint-light:#e8f8f0;
+  --lavender:#d4a5ff;--lavender-light:#f0e6ff;
+  --peach:#ffccbc;--peach-light:#fff3e0;
+  --sky:#81d4fa;--sky-light:#e1f5fe;
+  --yellow:#fff59d;--yellow-light:#fffde7;
+  --text:#4a3728;--text-light:#8d6e63;
+  --shadow:0 4px 20px rgba(74,55,40,0.1);
+  --shadow-hover:0 8px 32px rgba(74,55,40,0.18);
+  --radius:20px;
+}
+body{
+  font-family:'Noto Sans SC','Quicksand',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(ellipse at 20% 50%,rgba(248,164,184,0.08) 0%,transparent 50%),
+             radial-gradient(ellipse at 80% 20%,rgba(168,230,207,0.08) 0%,transparent 50%),
+             radial-gradient(ellipse at 50% 80%,rgba(212,165,255,0.06) 0%,transparent 50%);
+  pointer-events:none;z-index:0;
+}
 
-/* ===== Loading ===== */
-.loader{position:fixed;inset:0;background:#FFF8F0;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s}
-.loader.hide{opacity:0;pointer-events:none}
-.loader-cake{font-size:64px;animation:bounce 1s ease infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+/* Scrollbar */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--pink);border-radius:4px}
 
-/* ===== Header ===== */
-.header{background:linear-gradient(135deg,#FCE4EC 0%,#F3E5F5 50%,#E8F5E9 100%);padding:20px 16px 16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.08)}
-.header-top{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto 12px}
-.header h1{font-size:1.4em;color:#AD1457;cursor:pointer}
-.header h1 span{margin:0 4px}
-.header p{color:#8D6E63;font-size:0.8em}
-.search-box{display:flex;max-width:420px;margin:0 auto}
-.search-box input{flex:1;padding:10px 16px;border:2px solid #F8BBD0;border-radius:25px 0 0 25px;font-size:0.9em;outline:none;background:#fff;color:#5D4037}
-.search-box input:focus{border-color:#EC407A}
-.search-box button{padding:10px 18px;background:#EC407A;color:#fff;border:none;border-radius:0 25px 25px 0;cursor:pointer;font-size:0.9em;transition:background .2s}
-.search-box button:hover{background:#D81B60}
-
-/* ===== Breadcrumb ===== */
-.breadcrumb{padding:12px 20px;font-size:0.85em;color:#8D6E63;max-width:1100px;margin:0 auto}
-.breadcrumb a{color:#EC407A;cursor:pointer}
+/* Header */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,248,240,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:2px solid rgba(248,164,184,0.3);
+  padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-size:1.4em;font-weight:700;
+  background:linear-gradient(135deg,var(--pink-dark),#ff6f00);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+}
+.logo span{-webkit-text-fill-color:var(--text);font-size:0.6em;font-weight:400}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:0.9em;color:var(--text-light)}
+.breadcrumb a{color:var(--pink-dark);text-decoration:none;cursor:pointer}
 .breadcrumb a:hover{text-decoration:underline}
-
-/* ===== Container ===== */
-.container{max-width:1100px;margin:0 auto;padding:0 16px 60px;position:relative;z-index:1}
-
-/* ===== Home Hero ===== */
-.home-hero{text-align:center;padding:32px 20px 20px}
-.home-hero h2{font-size:1.6em;color:#AD1457;margin-bottom:8px}
-.home-hero p{color:#8D6E63;font-size:0.95em;max-width:500px;margin:0 auto;line-height:1.6}
-.home-stats{display:flex;justify-content:center;gap:24px;margin-top:16px;flex-wrap:wrap}
-.home-stats .stat{text-align:center}
-.home-stats .stat-num{font-size:1.8em;font-weight:800;color:#EC407A}
-.home-stats .stat-label{font-size:0.8em;color:#BCAAA4}
-
-/* ===== Category Grid ===== */
-.section-title{font-size:1.3em;font-weight:700;color:#AD1457;margin:28px 0 16px;padding-bottom:8px;border-bottom:2px dashed #F8BBD0;display:flex;align-items:center;gap:8px}
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:8px}
-.cat-card{background:#fff;border-radius:20px;overflow:hidden;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 16px rgba(0,0,0,0.06);position:relative}
-.cat-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,0.15)}
-.cat-card .cat-img{height:180px;position:relative;overflow:hidden}
-.cat-card .cat-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,0.5))}
-.cat-card .cat-img .cat-emoji-overlay{position:absolute;top:12px;left:12px;font-size:2.4em;z-index:2;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))}
-.cat-card .cat-img .cat-count-badge{position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.92);color:#C2185B;padding:4px 12px;border-radius:12px;font-size:0.78em;font-weight:600;z-index:2;backdrop-filter:blur(4px)}
-.cat-card .cat-body{padding:16px 20px 20px}
-.cat-card .cat-name{font-size:1.2em;font-weight:700;color:#4E342E;margin-bottom:2px}
-.cat-card .cat-name-en{font-size:0.78em;color:#BCAAA4;margin-bottom:8px}
-.cat-card .cat-desc{font-size:0.85em;color:#8D6E63;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cat-card .cat-arrow{position:absolute;bottom:20px;right:20px;width:36px;height:36px;background:#FCE4EC;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#EC407A;font-size:1.1em;transition:all .3s}
-.cat-card:hover .cat-arrow{background:#EC407A;color:#fff;transform:translateX(4px)}
-
-/* ===== Category Page ===== */
-.cat-header{text-align:center;padding:24px 20px;background:linear-gradient(135deg,#FCE4EC,#F3E5F5);border-radius:20px;margin-bottom:24px}
-.cat-header .ch-emoji{font-size:3.5em;margin-bottom:8px}
-.cat-header .ch-name{font-size:1.8em;font-weight:700;color:#4E342E}
-.cat-header .ch-en{font-size:0.9em;color:#BCAAA4;margin:4px 0 12px}
-.cat-header .ch-desc{font-size:0.9em;color:#6D4C41;max-width:600px;margin:0 auto;line-height:1.6}
-
-/* ===== Dessert Grid ===== */
-.dessert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.dessert-card{background:#fff;border-radius:18px;overflow:hidden;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);box-shadow:0 3px 12px rgba(0,0,0,0.06)}
-.dessert-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.12)}
-.dessert-card .dc-img{height:180px;position:relative;overflow:hidden}
-.dessert-card .dc-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,0.4))}
-.dessert-card .dc-img .dc-emoji{position:absolute;bottom:12px;left:14px;font-size:2.8em;z-index:2;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4))}
-.dessert-card .dc-img .diff-badge{position:absolute;top:10px;right:10px;padding:4px 12px;border-radius:12px;font-size:0.72em;color:#fff;font-weight:600;z-index:2;backdrop-filter:blur(4px)}
-.diff-easy{background:rgba(102,187,106,0.9)}.diff-medium{background:rgba(255,167,38,0.9)}.diff-hard{background:rgba(239,83,80,0.9)}.diff-master{background:rgba(171,71,188,0.9)}
-.dessert-card .dc-body{padding:14px 16px 18px}
-.dessert-card .dc-name{font-size:1.05em;font-weight:600;color:#4E342E;margin-bottom:2px}
-.dessert-card .dc-en{font-size:0.72em;color:#BCAAA4;margin-bottom:6px}
-.dessert-card .dc-desc{font-size:0.82em;color:#8D6E63;line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dessert-card .dc-tags{display:flex;flex-wrap:wrap;gap:5px}
-.dessert-card .dc-tags span{font-size:0.7em;padding:3px 10px;border-radius:10px;background:#F3E5F5;color:#7B1FA2}
-.dessert-card .dc-tags .time-tag{background:#E3F2FD;color:#1565C0}
-
-/* ===== Detail Page ===== */
-.detail-hero{text-align:center;padding:32px 24px;background:linear-gradient(135deg,#FCE4EC,#F3E5F5,#E8F5E9);border-radius:20px;margin-bottom:24px;position:relative;overflow:hidden}
-.detail-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
-.detail-hero .dh-img{width:160px;height:160px;border-radius:50%;margin:0 auto 16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.15);border:4px solid #fff;position:relative;z-index:1}
-.detail-hero .dh-name{font-size:1.8em;font-weight:700;color:#4E342E;position:relative;z-index:1}
-.detail-hero .dh-en{font-size:0.88em;color:#BCAAA4;margin:4px 0 14px;position:relative;z-index:1}
-.detail-hero .dh-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;position:relative;z-index:1}
-.detail-hero .dh-badges span{padding:5px 16px;border-radius:14px;font-size:0.82em;font-weight:600}
-.detail-hero .dh-desc{font-size:0.95em;color:#6D4C41;max-width:600px;margin:0 auto;line-height:1.7;position:relative;z-index:1}
-
-.video-section{margin-bottom:28px}
-.video-section h3{font-size:1.15em;color:#AD1457;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.video-link{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,0.06);transition:all .25s;cursor:pointer;border:1px solid #f0f0f0}
-.video-link:hover{box-shadow:0 6px 20px rgba(0,0,0,0.12);transform:translateX(6px);border-color:#F8BBD0}
-.video-link .vl-thumb{width:120px;height:72px;border-radius:10px;overflow:hidden;flex-shrink:0;position:relative;background:#f5f5f5}
-.video-link .vl-thumb img{width:100%;height:100%;object-fit:cover}
-.video-link .vl-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);color:#fff;font-size:1.6em}
-.video-link .vl-info{flex:1;min-width:0}
-.video-link .vl-title{font-size:0.9em;font-weight:600;color:#4E342E;margin-bottom:4px;line-height:1.4}
-.video-link .vl-url{font-size:0.7em;color:#90A4AE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.video-link .vl-go{color:#EC407A;font-size:1.3em;flex-shrink:0}
-
-.tips-section{background:linear-gradient(135deg,#FFFDE7,#FFF8E1);border-radius:16px;padding:20px 24px;margin-bottom:28px;border-left:4px solid #FFD54F}
-.tips-section h3{font-size:1.05em;color:#F57F17;margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.tips-section ul{padding-left:18px;font-size:0.9em;color:#5D4037;line-height:2}
-
-.back-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:#FCE4EC;color:#C2185B;border-radius:25px;font-size:0.9em;cursor:pointer;transition:all .2s;margin-bottom:16px;border:none;font-weight:500}
-.back-btn:hover{background:#F8BBD0;transform:translateX(-2px)}
-
-/* ===== Search Results ===== */
-.search-info{padding:8px 0;font-size:0.92em;color:#8D6E63}
-.search-empty{text-align:center;padding:60px 20px;color:#BCAAA4}
-.search-empty .se-emoji{font-size:4em;margin-bottom:12px}
-
-/* ===== Footer ===== */
-.footer{text-align:center;padding:30px 20px;color:#BCAAA4;font-size:0.8em;border-top:1px dashed #F8BBD0;margin-top:40px}
-.footer span{margin:0 6px}
-
-/* ===== Animations ===== */
-@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.animate-in{animation:fadeInUp .4s ease forwards}
-.animate-in:nth-child(1){animation-delay:.05s}
-.animate-in:nth-child(2){animation-delay:.1s}
-.animate-in:nth-child(3){animation-delay:.15s}
-.animate-in:nth-child(4){animation-delay:.2s}
-.animate-in:nth-child(5){animation-delay:.25s}
-.animate-in:nth-child(6){animation-delay:.3s}
-.animate-in:nth-child(7){animation-delay:.35s}
-.animate-in:nth-child(8){animation-delay:.4s}
-
-/* ===== Responsive ===== */
-@media(max-width:640px){
-  .cat-grid,.dessert-grid{grid-template-columns:1fr}
-  .header h1{font-size:1.2em}
-  .detail-hero .dh-name{font-size:1.4em}
-  .cat-card .cat-img{height:150px}
-  .dessert-card .dc-img{height:150px}
-  .video-link .vl-thumb{width:90px;height:54px}
-  .home-hero h2{font-size:1.3em}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:2px solid var(--pink-light);border-radius:25px;
+  padding:8px 16px;font-size:0.9em;width:280px;
 }
-@media(min-width:641px) and (max-width:900px){
-  .cat-grid{grid-template-columns:repeat(2,1fr)}
+.search-box input{border:none;outline:none;background:transparent;flex:1;font-family:inherit;color:var(--text)}
+.search-box::before{content:'🔍'}
+
+/* Hero */
+.hero{
+  text-align:center;padding:60px 20px 40px;position:relative;z-index:1;
 }
+.hero h1{
+  font-size:2.8em;font-weight:700;margin-bottom:12px;
+  background:linear-gradient(135deg,var(--pink-dark),#ff6f00,#ff8a65);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{color:var(--text-light);font-size:1.15em;max-width:600px;margin:0 auto 24px}
+.hero-stats{
+  display:flex;justify-content:center;gap:32px;flex-wrap:wrap;
+}
+.hero-stat{
+  background:#fff;border-radius:16px;padding:16px 28px;
+  box-shadow:var(--shadow);text-align:center;
+}
+.hero-stat .num{font-size:1.8em;font-weight:700;color:var(--pink-dark)}
+.hero-stat .label{font-size:0.85em;color:var(--text-light)}
+
+/* Floating decorations */
+.float-deco{
+  position:fixed;font-size:2em;opacity:0.15;pointer-events:none;z-index:0;
+  animation:floaty 6s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(10deg)}}
+
+/* Category Grid */
+.section-title{
+  font-size:1.5em;font-weight:700;margin:40px 0 20px;padding:0 20px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-title::before{content:'';width:4px;height:28px;background:linear-gradient(var(--pink-dark),#ff6f00);border-radius:2px}
+
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:24px;padding:0 20px 40px;max-width:1200px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.cat-card{
+  background:#fff;border-radius:var(--radius);padding:28px;
+  box-shadow:var(--shadow);cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  border:2px solid transparent;position:relative;overflow:hidden;
+}
+.cat-card:hover{
+  transform:translateY(-6px);box-shadow:var(--shadow-hover);
+  border-color:var(--pink);
+}
+.cat-card::after{
+  content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;
+  background:radial-gradient(circle,rgba(248,164,184,0.1) 0%,transparent 70%);
+  transition:all 0.3s;
+}
+.cat-card:hover::after{top:-30%;right:-30%}
+.cat-emoji{font-size:3.2em;display:block;margin-bottom:12px}
+.cat-name{font-size:1.3em;font-weight:700;margin-bottom:4px}
+.cat-name-en{font-size:0.85em;color:var(--text-light);margin-bottom:12px}
+.cat-desc{font-size:0.9em;color:var(--text-light);line-height:1.6;margin-bottom:12px}
+.cat-count{
+  display:inline-block;background:var(--pink-light);color:var(--pink-dark);
+  padding:4px 14px;border-radius:20px;font-size:0.8em;font-weight:600;
+}
+.cat-color-0{border-left:4px solid #f8a4b8}
+.cat-color-1{border-left:4px solid #81d4fa}
+.cat-color-2{border-left:4px solid #a8e6cf}
+.cat-color-3{border-left:4px solid #ffcc80}
+.cat-color-4{border-left:4px solid #d4a5ff}
+.cat-color-5{border-left:4px solid #90caf9}
+.cat-color-6{border-left:4px solid #80cbc4}
+.cat-color-7{border-left:4px solid #ef9a9a}
+.cat-color-8{border-left:4px solid #c5e1a5}
+.cat-color-9{border-left:4px solid #fff59d}
+
+/* Difficulty badges */
+.diff{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:0.75em;font-weight:600}
+.diff-easy{background:#e8f5e9;color:#2e7d32}
+.diff-medium{background:#fff3e0;color:#e65100}
+.diff-hard{background:#fce4ec;color:#c62828}
+.diff-master{background:#f3e5f5;color:#6a1b9a}
+
+/* Dessert Grid */
+.dessert-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:20px;padding:0 20px 40px;max-width:1200px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.dessert-card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.dessert-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.dessert-img{
+  height:180px;display:flex;align-items:center;justify-content:center;
+  font-size:5em;position:relative;
+}
+.dessert-img::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:40px;
+  background:linear-gradient(transparent,#fff);
+}
+.dessert-info{padding:16px 20px 20px}
+.dessert-name{font-size:1.1em;font-weight:700;margin-bottom:2px}
+.dessert-name-en{font-size:0.8em;color:var(--text-light);margin-bottom:8px}
+.dessert-desc{font-size:0.85em;color:var(--text-light);line-height:1.5;margin-bottom:10px}
+.dessert-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dessert-tag{
+  font-size:0.72em;padding:3px 10px;border-radius:12px;
+  background:var(--cream-dark);color:var(--text-light);
+}
+
+/* Detail Page */
+.detail-page{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1}
+.detail-hero{
+  background:#fff;border-radius:var(--radius);padding:40px;
+  box-shadow:var(--shadow);text-align:center;margin-bottom:24px;
+}
+.detail-emoji{font-size:6em;margin-bottom:16px}
+.detail-title{font-size:2em;font-weight:700;margin-bottom:4px}
+.detail-title-en{font-size:1em;color:var(--text-light);margin-bottom:16px}
+.detail-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.detail-desc{font-size:1em;color:var(--text-light);line-height:1.8;max-width:700px;margin:0 auto}
+
+.detail-section{
+  background:#fff;border-radius:var(--radius);padding:28px;
+  box-shadow:var(--shadow);margin-bottom:20px;
+}
+.detail-section h3{
+  font-size:1.2em;font-weight:700;margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.detail-section h3 .icon{font-size:1.3em}
+
+/* Video cards */
+.video-card{
+  display:flex;align-items:center;gap:16px;
+  background:var(--cream);border-radius:16px;padding:16px;
+  margin-bottom:12px;transition:all 0.2s;cursor:pointer;
+  text-decoration:none;color:var(--text);
+}
+.video-card:hover{background:var(--pink-light);transform:translateX(4px)}
+.video-thumb{
+  width:120px;height:68px;border-radius:12px;
+  background:linear-gradient(135deg,var(--pink),var(--lavender));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2em;flex-shrink:0;
+}
+.video-info{flex:1}
+.video-title{font-weight:600;font-size:0.95em;margin-bottom:4px}
+.video-desc{font-size:0.8em;color:var(--text-light)}
+
+/* Tips */
+.tip-list{list-style:none}
+.tip-list li{
+  padding:10px 0;border-bottom:1px solid var(--cream-dark);
+  display:flex;align-items:flex-start;gap:10px;font-size:0.95em;
+}
+.tip-list li:last-child{border:none}
+.tip-list li::before{content:'💡';flex-shrink:0}
+
+/* Ingredients */
+.ingr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ingr-item{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 14px;background:var(--cream);border-radius:12px;font-size:0.9em;
+}
+.ingr-item::before{content:'🥄';font-size:0.9em}
+
+/* Back button */
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--pink-dark);font-size:0.95em;cursor:pointer;
+  padding:8px 0;margin-bottom:16px;font-weight:500;
+  transition:all 0.2s;
+}
+.back-btn:hover{gap:10px}
+
+/* Footer */
+.footer{
+  text-align:center;padding:40px 20px;color:var(--text-light);
+  font-size:0.85em;border-top:2px solid var(--cream-dark);margin-top:40px;
+  position:relative;z-index:1;
+}
+.footer a{color:var(--pink-dark);text-decoration:none}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.5s ease-out}
+.fade-in-delay-1{animation-delay:0.1s;opacity:0;animation-fill-mode:forwards}
+.fade-in-delay-2{animation-delay:0.2s;opacity:0;animation-fill-mode:forwards}
+.fade-in-delay-3{animation-delay:0.3s;opacity:0;animation-fill-mode:forwards}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{font-size:2em}
+  .cat-grid,.dessert-grid{grid-template-columns:1fr;padding:0 16px 32px}
+  .header{flex-wrap:wrap;gap:8px}
+  .search-box{width:100%;order:3}
+  .hero-stats{gap:12px}
+  .hero-stat{padding:12px 20px}
+  .detail-hero{padding:24px}
+  .detail-emoji{font-size:4em}
+  .video-card{flex-direction:column}
+  .video-thumb{width:100%;height:140px}
+}
+
+/* Page transitions */
+#app{transition:opacity 0.3s}
+.page-enter{opacity:0;transform:translateY(10px)}
 </style>
 </head>
 <body>
 
-<!-- Loading -->
-<div class="loader" id="loader">
-  <div class="loader-cake">🍰</div>
-</div>
+<div class="float-deco" style="top:10%;left:5%;animation-delay:0s">🧁</div>
+<div class="float-deco" style="top:30%;right:8%;animation-delay:1s">🍰</div>
+<div class="float-deco" style="top:60%;left:3%;animation-delay:2s">🥐</div>
+<div class="float-deco" style="top:80%;right:5%;animation-delay:3s">🍩</div>
+<div class="float-deco" style="top:15%;right:15%;animation-delay:4s">🍪</div>
+<div class="float-deco" style="top:50%;left:10%;animation-delay:5s">🎂</div>
 
-<!-- Header -->
-<div class="header">
-  <div class="header-top">
-    <div>
-      <h1 onclick="goHome()"><span>🍰</span> 甜蜜烘焙学院 <span>🧁</span></h1>
-      <p>世界甜品大师课 · 从入门到精通</p>
-    </div>
-  </div>
+<header class="header">
+  <div class="logo" onclick="goHome()">🍰 甜蜜烘焙学院 <span>Sweet Baking Academy</span></div>
+  <div class="breadcrumb" id="breadcrumb"></div>
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="🔍 搜索甜品名、国家、关键词..." onkeydown="if(event.key==='Enter')doSearch()">
-    <button onclick="doSearch()">搜索</button>
+    <input type="text" placeholder="搜索甜品..." id="searchInput" oninput="handleSearch(this.value)">
   </div>
-</div>
+</header>
 
 <div id="app"></div>
 
-<div class="footer">
-  🌸 用心烘焙，甜蜜生活 🌸<span>·</span>所有视频链接均来自B站，国内可直接观看<span>·</span>🌸
-</div>
+<footer class="footer">
+  <p>🍰 甜蜜烘焙学院 — 跟着世界级教程，在家做出正宗甜品</p>
+  <p style="margin-top:8px">所有视频链接均指向B站真实视频，经过逐一验证</p>
+</footer>
 
 <script>
-// ==================== IMAGE HELPERS ====================
-// Using Unsplash for beautiful food photography
-function catImg(seed) {
-  return 'https://images.unsplash.com/photo-' + seed + '?w=600&h=400&fit=crop&q=80';
-}
-function dessertImg(seed) {
-  return 'https://images.unsplash.com/photo-' + seed + '?w=500&h=400&fit=crop&q=80';
-}
-function fallbackImg(e, emoji) {
-  e.target.style.display = 'none';
-  e.target.parentElement.style.background = 'linear-gradient(135deg,#FCE4EC,#F3E5F5)';
-  var overlay = e.target.parentElement.querySelector('.dc-emoji,.cat-emoji-overlay');
-  if (overlay) overlay.style.fontSize = '4em';
-}
-
 // ==================== DATA ====================
-var DATA = [
+const CATEGORIES = [
   {
-    id:"japanese", name:"日式烘焙", nameEn:"Japanese Baking", emoji:"🇯🇵",
-    img:"",
-    desc:"日式甜品以精致细腻著称，口感轻盈、甜度克制，注重食材本味。从经典的轻芝士蛋糕到可爱的舒芙蕾松饼，每一款都是艺术品。",
+    id:'japanese', name:'日式烘焙', nameEn:'Japanese', emoji:'🍡', color:0,
+    desc:'精致细腻的日式甜点，追求食材本味与极致口感，轻盈蓬松是最大特色。',
     desserts:[
-      {id:"jp01",name:"日式轻芝士蛋糕",en:"Japanese Cotton Cheesecake",emoji:"🍰",diff:"easy",time:"90分钟",tags:["免烤","经典"],
-       desc:"入口即化的轻盈口感，是日式甜品的代表作。使用蛋白打发和水浴法，烤出如云朵般柔软的蛋糕。",
-       img:"1524351199432-f330e07be048",
-       videos:[
-         {title:"日式轻乳酪蛋糕保姆级教程小白也能成功",url:"https://www.bilibili.com/video/BV1mq4y1W7rW"},
-         {title:"【小高姐】完美日式乳酪蛋糕操作指南",url:"https://www.bilibili.com/video/BV1wt411w7e2"},
-         {title:"【超详细】日式轻芝士蛋糕--入口即化",url:"https://www.bilibili.com/video/BV1zu411U7yr"}
-       ],
-       tips:["蛋白打发到湿性发泡即可，不要过度","水浴法烘烤是关键，水温约60°C","出炉后倒扣放凉，口感更绵密","冷藏后风味更佳"]},
-      {id:"jp02",name:"日式草莓蛋糕",en:"Japanese Strawberry Shortcake",emoji:"🍓",diff:"medium",time:"120分钟",tags:["奶油","人气"],
-       desc:"日式甜品的灵魂之作！松软的海绵蛋糕夹着鲜奶油和新鲜草莓，是日本甜品店的招牌。",
-       img:"1488477181946-6428a0291777",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1QJ411Y7Ua"}
-       ],
-       tips:["海绵蛋糕要用植物油，口感更柔软","奶油选择动物淡奶油，甜度低","草莓要擦干水分再装饰","切蛋糕时刀用热水烫一下更整齐"]},
-      {id:"jp03",name:"舒芙蕾松饼",en:"Japanese Soufflé Pancake",emoji:"🥞",diff:"medium",time:"40分钟",tags:["网红","早餐"],
-       desc:"比普通松饼厚3倍的云朵松饼！口感像在吃一块会呼吸的蛋糕，是日本咖啡厅的招牌甜品。",
-       img:"1567620905862-fe2e4a1c5f9b",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV177411U7vD"}
-       ],
-       tips:["蛋白一定要打到硬性发泡","翻拌动作要轻柔，避免消泡","用平底锅小火慢煎，盖锅盖焖熟","趁热吃口感最好，会慢慢塌陷"]},
-      {id:"jp04",name:"铜锣烧",en:"Dorayaki",emoji:"🥞",diff:"easy",time:"30分钟",tags:["简单","卡通"],
-       desc:"哆啦A梦最爱的铜锣烧！两片松软的蜂蜜松饼夹着红豆沙，简单又好吃。",
-       img:"1558302929-0c417b26c7a4",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1ih411q7wx"}
-       ],
-       tips:["面糊要静置30分钟让气泡消散","煎的时候不要翻动太多次","红豆沙可以自制也可以买现成的","两面煎到金黄色即可"]},
-      {id:"jp05",name:"日式抹茶蛋糕",en:"Japanese Matcha Cake",emoji:"🍵",diff:"medium",time:"90分钟",tags:["抹茶","经典"],
-       desc:"浓郁的抹茶风味搭配奶油，是日式甜品中不可或缺的经典。层次分明，苦甜平衡。",
-       img:"1535141199782-1a23dd549798",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV19e411U73w"}
-       ],
-       tips:["使用日本产抹茶粉，颜色和风味更佳","抹茶粉过筛后再用，避免结块","搭配白巧克力奶油更美味","冷藏后抹茶风味更突出"]},
-      {id:"jp06",name:"日式大福",en:"Mochi / Daifuku",emoji:"🍡",diff:"easy",time:"40分钟",tags:["和果子","免烤"],
-       desc:"软糯Q弹的日式和果子，外皮是糯米粉做的麻薯，内馅通常是红豆沙或新鲜草莓。",
-       img:"1571115177082-1f7a5f2b5dce",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1ux41117VA"}
-       ],
-       tips:["糯米粉用微波炉加热更方便","手上要沾淀粉防粘","草莓要擦干水分再包","做好后冷藏1小时口感更好"]},
-      {id:"jp07",name:"蒙布朗",en:"Mont Blanc",emoji:"🌰",diff:"hard",time:"120分钟",tags:["栗子","法日融合"],
-       desc:"以栗子泥为主角的经典甜品，起源于法国但在日本发扬光大。外形像一座小山，口感细腻。",
-       img:"1517433670563-7f6e83e6fa4c",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1oe411P7KA"}
-       ],
-       tips:["栗子泥要过筛两次以上才够细腻","挤栗子泥时从外向内螺旋挤出","底部可用杏仁海绵蛋糕做底","表面撒糖粉装饰更美观"]},
-      {id:"jp08",name:"日式巴斯克",en:"Japanese Basque Cheesecake",emoji:"🧀",diff:"easy",time:"60分钟",tags:["网红","免烤"],
-       desc:"表面焦黑内心绵密的芝士蛋糕，源自西班牙但在日本爆红。制作超简单，几乎零失败。",
-       img:"1524351199432-f330e07be048",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1Pe4y1t7jZ"}
-       ],
-       tips:["高温烘烤是焦面的关键","不要过度搅拌面糊","冷藏后口感更佳","可以用抹茶粉做抹茶版本"]}
+      {id:'jp01',name:'轻芝士蛋糕',en:'Cotton Cheesecake',emoji:'🍰',diff:'medium',time:'90分钟',tags:['芝士','烤箱','蒸烤'],
+       desc:'口感如云朵般轻盈蓬松的日式芝士蛋糕，入口即化，是日本咖啡厅的招牌甜品。',
+       video:{bvid:'BV1mq4y1W7rW',title:'日式轻乳酪蛋糕 保姆级教程 小白也能成功',author:'1小点的厨房',duration:'481'},
+       tips:['蛋白打发至湿性发泡即可，过度打发会导致开裂','使用水浴法烘烤，保持湿度','出炉后倒扣放凉，防止回缩','冷藏后口感更佳']},
+      {id:'jp02',name:'日式草莓蛋糕',en:'Strawberry Shortcake',emoji:'🍓',diff:'medium',time:'120分钟',tags:['奶油','蛋糕','水果'],
+       desc:'日式甜品之王！松软的海绵蛋糕夹着新鲜草莓和轻盈鲜奶油，是日本生日和庆祝的首选。',
+       video:{bvid:'BV1FS4y1u7SB',title:'草莓奶油蛋糕｜经典海绵配方，绝配组合超级满足！',author:'Ohyoo_Cooking',duration:'473'},
+       tips:['奶油要打到7分发，保持可塑性','草莓选大小均匀的，切面更美观','蛋糕片要完全冷却后再抹面','用热刀切蛋糕，切面更整齐']},
+      {id:'jp03',name:'抹茶巴斯克',en:'Matcha Basque Cheesecake',emoji:'🍵',diff:'easy',time:'60分钟',tags:['抹茶','芝士','免烤'],
+       desc:'焦香外皮与绵密内馅的完美结合，加入日式抹茶带来独特风味，网红甜品必学。',
+       video:{bvid:'BV1UgUKBSEne',title:'特浓抹茶巴斯克｜冰淇淋质地，抿一口就化！',author:'Ohyoo_Cooking',duration:'4:37'},
+       tips:['表面焦色是灵魂，不要怕烤过头','使用优质抹茶粉，颜色和风味更佳','冷藏4小时后风味最佳','可以用喷枪补焦色']},
+      {id:'jp04',name:'舒芙蕾松饼',en:'Soufflé Pancake',emoji:'🥞',diff:'hard',time:'40分钟',tags:['松饼','蛋白','早餐'],
+       desc:'超高超厚的日式舒芙蕾松饼，像云朵一样在盘中颤抖，口感极致松软。',
+       video:{bvid:'BV1kv4y1m7ve',title:'舒芙蕾松饼，不用烤箱（一个小技巧使松饼形状圆润不萎缩）| Cong Cooking',author:'Cong-Cooking',duration:'559'},
+       tips:['蛋白霜是关键，打到提起有弯钩','翻拌手法要轻柔，保持气泡','全程小火加盖慢煎','翻面时用两个锅铲配合']},
+      {id:'jp05',name:'铜锣烧',en:'Dorayaki',emoji:'🥞',diff:'easy',time:'30分钟',tags:['铜锣烧','煎饼','红豆'],
+       desc:'哆啦A梦最爱的铜锣烧！两片松软的蜂蜜松饼夹着细腻红豆沙，简单又经典。',
+       video:{bvid:'BV13Y411Q7xH',title:'红豆铜锣烧，超级简单配方做法，不用烤箱，有锅有手就能完成',author:'小野君bili',duration:'266'},
+       tips:['面糊要静置30分钟让气泡释放','煎制时不要频繁翻动','红豆沙要炒到可以成团','蜂蜜增加风味和保湿性']},
+      {id:'jp06',name:'日式卷蛋糕',en:'Japanese Roll Cake',emoji:'🎂',diff:'medium',time:'90分钟',tags:['蛋糕卷','奶油','烤箱'],
+       desc:'口感轻盈的日式海绵卷蛋糕，卷入鲜奶油和各种水果，是日本甜品店的经典之作。',
+       video:{bvid:'BV1f1DNY5EuE',title:'超详细瑞士卷教程，8颗鸡蛋能做20块！巨划算',author:'雪琦妈妈烘焙',duration:'329'},
+       tips:['蛋糕片出炉后立即翻面揭纸','卷的时候趁热操作更容易','奶油不要涂到边缘','卷好后冷藏定型再切']},
+      {id:'jp07',name:'蒙布朗',en:'Mont Blanc',emoji:'🌰',diff:'hard',time:'150分钟',tags:['栗子','挤花','法式'],
+       desc:'以栗子泥为主角的经典甜品，细长的栗子线条覆盖在蛋糕上，形如勃朗峰。',
+       video:{bvid:'BV1Pq4y1V7hg',title:'【保姆级教程】小白在家怎么做出好吃的蒙布朗？',author:'简简厨房',duration:'626'},
+       tips:['栗子泥要过筛才能挤出细线','使用栗子奶油霜增加顺滑度','裱花嘴选小号星形嘴','底部可用杏仁海绵蛋糕']},
+      {id:'jp08',name:'日式麻薯',en:'Mochi / Daifuku',emoji:'🍡',diff:'easy',time:'45分钟',tags:['糯米','免烤','和风'],
+       desc:'软糯Q弹的日式糯米团子，内馅可以是红豆沙、抹茶、草莓等各种口味。',
+       video:{bvid:'BV1zQ4y1i7jv',title:'【保姆级教程】小白在家如何复刻山姆的麻薯？',author:'简简厨房',duration:'471'},
+       tips:['使用糯米粉（mochiko）或日本麻薯粉','微波炉加热时要加盖防止变干','手上要撒大量手粉防粘','冷藏后口感会变硬，室温回温即可']},
+      {id:'jp09',name:'抹茶提拉米苏',en:'Matcha Tiramisu',emoji:'🍵',diff:'medium',time:'60分钟',tags:['抹茶','免烤','意日融合'],
+       desc:'日式与意式的完美融合，用抹茶替代咖啡，马斯卡彭芝士的浓郁与抹茶的清苦相得益彰。',
+       video:{bvid:'BV1Sg41117zC',title:'浓味抹茶布丁，细腻柔滑，无蛋配方免烤箱！',author:'许许的美食手帐',duration:'258'},
+       tips:['抹茶粉用筛网过筛更细腻','手指饼干蘸抹茶液要快速','冷藏至少4小时让风味融合','表面撒抹茶粉要最后时刻']},
+      {id:'jp10',name:'长崎蜂蜜蛋糕',en:'Castella',emoji:'🍯',diff:'medium',time:'100分钟',tags:['蜂蜜','海绵','经典'],
+       desc:'日本长崎的传统名物，400年历史的蜂蜜蛋糕，口感湿润绵密，蜂蜜香气浓郁。',
+       video:{bvid:'BV1kHkcBLEb9',title:'强哥的蜂蜜蛋糕配方意外曝光，赶紧学一下~',author:'小鸡汉堡灬',duration:'213'},
+       tips:['蜂蜜和麦芽糖是灵魂原料','搅拌面糊要充分乳化','低温慢烤是关键','用报纸包裹保存更保湿']}
     ]
   },
   {
-    id:"french", name:"法式烘焙", nameEn:"French Pâtisserie", emoji:"🇫🇷",
-    img:"1555507036-ab1f4038024a",
-    desc:"法式甜点是烘焙界的皇冠，以精湛的工艺和极致的口感闻名于世。从马卡龙到可颂，每一款都是技术与艺术的完美结合。",
+    id:'french', name:'法式烘焙', nameEn:'French Pâtisserie', emoji:'🥐', color:1,
+    desc:'法式甜点是烘焙界的艺术巅峰，讲究精准的技法和极致的呈现，每一个都是艺术品。',
     desserts:[
-      {id:"fr01",name:"法式马卡龙",en:"French Macaron",emoji:"🧁",diff:"hard",time:"180分钟",tags:["经典","高难度"],
-       desc:"法式甜点的皇冠明珠！外壳酥脆、内里柔软，夹着各种口味的奶油馅。制作难度极高但成就感满满。",
-       img:"1569864358648-9a41493b3f7c",
-       videos:[
-         {title:"最详细马卡龙教学 教你做意式马卡龙",url:"https://www.bilibili.com/video/BV15341187M8"},
-         {title:"复刻好利来经典马卡龙！半熟花花马卡龙详细教程",url:"https://www.bilibili.com/video/BV1Db4y1t7a2"},
-         {title:"法式甜点马卡龙做法来啦，简单易学一看就会",url:"https://www.bilibili.com/video/BV1hZ4y1j7cL"}
-       ],
-       tips:["蛋白要提前老化（冷藏24小时以上）","TPT法：杏仁粉和糖粉要过筛2-3次","翻拌到面糊呈缎带状流下","晾皮到摸上去不粘手再烤","烤出裙边是成功的标志"]},
-      {id:"fr02",name:"法式可颂",en:"Croissant",emoji:"🥐",diff:"master",time:"300分钟",tags:["开酥","经典"],
-       desc:"层层酥脆的法式可颂，是面包艺术的巅峰。需要精湛的折叠开酥技术，但咬下去的那一刻一切都值得。",
-       img:"1555507036-ab1f4038024a",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1L94y1j73q"}
-       ],
-       tips:["黄油要保持在15-18°C，太软会融化","折叠3次3折，每次冷藏松弛30分钟","最终擀开厚度约4mm","发酵温度28°C湿度75%","烤箱要提前预热到220°C"]},
-      {id:"fr03",name:"焦糖布丁",en:"Crème Brûlée",emoji:"🍮",diff:"easy",time:"60分钟",tags:["经典","烤箱"],
-       desc:"法式经典甜品，丝滑的蛋奶布丁上覆盖一层焦脆的焦糖。用勺子敲碎焦糖的那一刻是最幸福的瞬间。",
-       img:"1470124189816-2d709649f88e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1Dx411k7H7"}
-       ],
-       tips:["用蛋黄不要蛋白，口感更丝滑","烤箱用水浴法，温度150°C","冷藏4小时以上风味最佳","表面撒薄薄一层砂糖再喷枪炙烤"]},
-      {id:"fr04",name:"闪电泡芙",en:"Éclair",emoji:"🥖",diff:"hard",time:"120分钟",tags:["泡芙","经典"],
-       desc:"修长的泡芙体挤满奶油馅，淋上一层巧克力或翻糖。外形优雅如闪电，是法式甜品店的必备款。",
-       img:"1612203985025-aa4bc1707e8c",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1E34y167t3"}
-       ],
-       tips:["泡芙面糊要一次性加入面粉快速搅拌","挤成长条形，大小均匀","烤制时不要开烤箱门","馅料用圣奥诺雷奶油更正宗"]},
-      {id:"fr05",name:"拿破仑蛋糕",en:"Mille-Feuille",emoji:"🍰",diff:"hard",time:"180分钟",tags:["千层酥","经典"],
-       desc:"三层酥脆的千层酥皮夹着奶油馅，每一口都是酥脆与丝滑的完美碰撞。",
-       img:"1488477181946-6428a0291777",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1Eb4y1e7pa"}
-       ],
-       tips:["酥皮要烤透，中间不能有湿面","叉子在酥皮上扎孔防止过度膨胀","奶油馅用卡仕达酱更正宗","装饰时用翻糖淋面更美观"]},
-      {id:"fr06",name:"歌剧院蛋糕",en:"Opéra Cake",emoji:"🎭",diff:"master",time:"240分钟",tags:["多层","经典"],
-       desc:"以咖啡和巧克力为主题的法式经典蛋糕，由多层杏仁海绵、咖啡奶油霜和巧克力甘纳许组成。",
-       img:"1578985545062-69928b1d9587",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1iT4y1G7x8"}
-       ],
-       tips:["杏仁海绵(Joconde)要烤得薄而均匀","咖啡糖浆要充分浸润蛋糕层","至少三层蛋糕体交替叠加","表面淋巧克力镜面更专业"]},
-      {id:"fr07",name:"法式法棍",en:"Baguette",emoji:"🥖",diff:"hard",time:"150分钟",tags:["面包","经典"],
-       desc:"法国的国宝级面包，外脆内软，有美丽的裂纹和气孔。看似简单实则极难做好。",
-       img:"1509440159-5d9a4a4e2e8e",
-       videos:[
-         {title:"【中配】如何在家里制作惊艳的法式法棍",url:"https://www.bilibili.com/video/BV1EecazVEQV"}
-       ],
-       tips:["含水量要高(65-70%)，面团会比较粘","长时间冷藏发酵(24-72小时)风味更佳","割包要果断，角度约30度","烤箱里放一碗开水制造蒸汽"]},
-      {id:"fr08",name:"焦糖苹果塔",en:"Tarte Tatin",emoji:"🍎",diff:"medium",time:"90分钟",tags:["苹果","经典"],
-       desc:"焦糖与苹果的完美结合！苹果在焦糖中慢慢炖煮，配上酥脆的塔皮，倒扣后就是一件艺术品。",
-       img:"1568571780765-9276ac8b75a2",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1J34y1Z7H6"}
-       ],
-       tips:["选用口感偏酸的苹果品种","焦糖要熬到琥珀色但不能焦","苹果要紧密排列不留空隙","塔皮盖在上面，烤好后倒扣"]},
-      {id:"fr09",name:"法式慕斯",en:"French Mousse",emoji:"🍨",diff:"medium",time:"180分钟",tags:["慕斯","冷藏"],
-       desc:"丝滑如云的法式慕斯，可以是巧克力、水果、咖啡等各种口味。层次丰富，入口即化。",
-       img:"1571877227200-a0d98ea607e9",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1zf4y1u7M6"}
-       ],
-       tips:["吉利丁片要提前冰水泡软","淡奶油打到6-7分发即可","慕斯液要分次加入避免消泡","至少冷藏4小时以上定型"]},
-      {id:"fr10",name:"法式千层蛋糕",en:"Mille Crêpes Cake",emoji:"🎂",diff:"hard",time:"150分钟",tags:["千层","网红"],
-       desc:"20层薄如蝉翼的法式可丽饼皮，层层叠叠夹着奶油。切面如年轮般美丽，是网红甜品店的招牌。",
-       img:"1488477181946-6428a0291777",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1NZbBeSEe2"}
-       ],
-       tips:["可丽饼皮要薄而均匀","每层薄薄抹一层奶油","至少做15层以上才有层次感","冷藏定型后切面更整齐"]}
+      {id:'fr01',name:'马卡龙',en:'Macaron',emoji:'🧁',diff:'master',time:'180分钟',tags:['杏仁粉','蛋白霜','法式'],
+       desc:'法式甜点的皇冠明珠！外壳酥脆、内馅柔软，色彩缤纷的马卡龙是法式优雅的象征。',
+       video:{bvid:'BV1HU4y1778q',title:'天啊我真的怀疑我以前学的是盗版马卡龙教程，原来国际大师的原版配方是这样做的，不仅一次成功还完全颠覆了 我对马卡龙的印象',author:'多拉的十九N',duration:'315'},
+       tips:['杏仁粉和糖粉要过筛两次','蛋白要提前"老化"24-48小时','挤出的圆形要大小一致','晾皮至不粘手再入炉','底部出现裙边是成功的标志']},
+      {id:'fr02',name:'可颂',en:'Croissant',emoji:'🥐',diff:'master',time:'720分钟',tags:['起酥','黄油','面包'],
+       desc:'层层酥脆的法式可颂，金黄的外皮和蜂窝状的内部组织，是法式面包店的灵魂。',
+       video:{bvid:'BV1Yc411C7uN',title:'【简简厨房】可颂的保姆级教程，牛角面包。',author:'简简厨房',duration:'1246'},
+       tips:['黄油和面团要同温度','折叠手法要精准，保持层次','发酵温度不要超过25°C','烤箱要提前充分预热','最后刷蛋液要薄而均匀']},
+      {id:'fr03',name:'焦糖布丁',en:'Crème Brûlée',emoji:'🍮',diff:'easy',time:'90分钟',tags:['蛋奶','焦糖','烤箱'],
+       desc:'经典的法式焦糖布丁，丝滑的蛋奶冻上覆盖一层脆薄的焦糖壳，敲碎的那一刻是最大享受。',
+       video:{bvid:'BV1AV411A7wS',title:'日本大师配方🍮无气泡完美焦糖布丁🍮',author:'莫拉拉厨房',duration:'472'},
+       tips:['使用香草荚而非香草精','烤制用水浴法，温度要均匀','焦糖用喷枪比烤箱更可控','冷藏过夜后风味最佳']},
+      {id:'fr04',name:'闪电泡芙',en:'Éclair',emoji:'🍫',diff:'hard',time:'120分钟',tags:['泡芙','奶油','巧克力'],
+       desc:'优雅修长的法式泡芙，酥脆的外壳内填满丝滑的奶油馅，顶部淋着镜面巧克力。',
+       video:{bvid:'BV1vZFezrEUd',title:'邪修焦糖泡芙 泡芙教学视频',author:'开花的烘焙小记',duration:'249'},
+       tips:['泡芙面糊要煮至锅底结薄膜','挤成长条要大小均匀','用叉子压花纹让烤制更均匀','馅料要打至硬挺才能裱花']},
+      {id:'fr05',name:'拿破仑蛋糕',en:'Mille-feuille',emoji:'🥮',diff:'hard',time:'180分钟',tags:['起酥','奶油','千层'],
+       desc:'千层酥皮与卡仕达奶油的经典组合，层层叠叠的酥脆口感令人欲罢不能。',
+       video:{bvid:'BV1Sj411c7FE',title:'口口掉渣的拿破仑酥，超详细配方和做法！绝对值得3连，好吃绝了！',author:'徐柿子的烘焙和美食',duration:'238'},
+       tips:['酥皮要烤至完全金黄酥脆','叉子在酥皮上扎孔防止过度膨胀','卡仕达酱要持续搅拌防止结块','组装前酥皮要完全冷却']},
+      {id:'fr06',name:'歌剧院蛋糕',en:'Opéra Cake',emoji:'🎭',diff:'master',time:'240分钟',tags:['杏仁','巧克力','咖啡'],
+       desc:'以巴黎歌剧院命名的经典法式蛋糕，杏仁海绵、咖啡糖浆、咖啡奶油霜和巧克力甘纳许的六层结构。',
+       video:{bvid:'BV1QX4y1b72M',title:'歌剧院为什么叫做「歌剧院」？歌剧院甜品教学',author:'東京鑫哥哥',duration:'647'},
+       tips:['杏仁海绵要烤得薄而均匀','咖啡糖浆要足量让蛋糕湿润','每层都要充分冷藏定型','巧克力镜面要温度精确']},
+      {id:'fr07',name:'法棍面包',en:'Baguette',emoji:'🥖',diff:'hard',time:'300分钟',tags:['面包','发酵','法式'],
+       desc:'法国的国宝级面包，外脆内软有气孔，好的法棍只有面粉、水、盐和酵母四种原料。',
+       video:{bvid:'BV1jL41177TZ',title:'你们要的武器来了！简单的免揉法棍做法，不需要过夜发酵，也可以表皮酥脆',author:'奥地利的小胡',duration:'454'},
+       tips:['含水量要高（65-70%）','长时间冷藏发酵增加风味','割包角度和深度影响开花','烤箱要喷蒸汽制造脆皮']},
+      {id:'fr08',name:'塔坦苹果挞',en:'Tarte Tatin',emoji:'🍎',diff:'medium',time:'90分钟',tags:['苹果','焦糖','挞'],
+       desc:'由塔坦姐妹意外发明的法式经典，焦糖化的苹果倒扣在酥皮上，甜蜜诱人。',
+       video:{bvid:'BV1XJ411Y7AM',title:'搭配师们可任意发挥之【水果挞】因为有万能【卡仕达酱】撑腰～Fruit Tart With Amazing Pastry Cream～｜Q BAKE',author:'QBAKE贝壳',duration:'290'},
+       tips:['使用耐酸苹果如 Granny Smith','焦糖要煮至琥珀色','苹果要紧密排列不留空隙','倒扣时要果断快速']},
+      {id:'fr09',name:'修女泡芙',en:'Religieuse',emoji:'⛪',diff:'hard',time:'150分钟',tags:['泡芙','奶油','裱花'],
+       desc:'由一大一小两个泡芙叠成的法式经典甜品，形似修女，装饰着精致的奶油花边。',
+       video:{bvid:'BV1T54y1B7WA',title:'修女泡芙~零失败法式甜点｜La Religieuse',author:'Minthe薄荷',duration:'8:29'},
+       tips:['大小泡芙要比例协调','咖啡奶油霜是经典搭配','花边裱花用小号星形嘴','组装前所有组件要完全冷却']},
+      {id:'fr10',name:'巴黎-布雷斯特',en:'Paris-Brest',emoji:'🚴',diff:'hard',time:'180分钟',tags:['泡芙','杏仁','榛子'],
+       desc:'为纪念巴黎-布雷斯特自行车赛而创制的环形泡芙，内填榛子奶油霜，外撒杏仁片。',
+       video:{bvid:'BV13T411C7Da',title:'【简简厨房】巴黎布雷斯特泡芙，车轮泡芙，花环泡芙，榛子酱做法。',author:'简简厨房',duration:'753'},
+       tips:['挤成圆环形要大小均匀','榛子奶油霜是灵魂馅料','顶部撒杏仁片增加口感','切开后展示环形截面']},
+      {id:'fr11',name:'法式焦糖布丁',en:'Crème Caramel',emoji:'🍮',diff:'easy',time:'80分钟',tags:['蛋奶','焦糖','免烤'],
+       desc:'与Crème Brûlée不同，焦糖在底部，蒸烤后倒扣，焦糖汁自然流下包裹布丁。',
+       video:{bvid:'BV1s7411U7re',title:'法国老厨师教你正宗法式焦糖布丁！丝滑无气泡！简直不要太简单！',author:'法国厨师卢克',duration:'422'},
+       tips:['焦糖要趁热倒入模具','蒸烤温度要低（150°C）','倒扣前要完全冷却','冷藏后脱模更完整']},
+      {id:'fr12',name:'法式苹果挞',en:'Tarte aux Pommes',emoji:'🥧',diff:'medium',time:'120分钟',tags:['苹果','挞皮','烤箱'],
+       desc:'经典的法式苹果挞，酥脆的甜挞皮上整齐排列着薄如纸的苹果片，烤至金黄焦糖色。',
+       video:{bvid:'BV1v34y1Z7ux',title:'【中字/搬运】焦糖苹果蛋糕(What Santa left behind)CookingSounds',author:'Cheese奶酪起司',duration:'932'},
+       tips:['苹果要切得薄而均匀','使用曼陀林切片器更方便','刷杏子果酱增加光泽','苹果要紧密排列重叠']}
     ]
   },
   {
-    id:"italian", name:"意式烘焙", nameEn:"Italian Pasticceria", emoji:"🇮🇹",
-    img:"1486427941124-98a4194f8498",
-    desc:"意大利甜品热情奔放，用料大胆。从提拉米苏到Cannoli，每一款都充满了地中海的阳光与浪漫。",
+    id:'italian', name:'意式烘焙', nameEn:'Italian Dolci', emoji:'🍕', color:2,
+    desc:'意式甜品质朴而浓郁，注重食材的天然风味，从提拉米苏到意式奶冻，每一口都是地中海的阳光。',
     desserts:[
-      {id:"it01",name:"提拉米苏",en:"Tiramisù",emoji:"☕",diff:"easy",time:"40分钟",tags:["免烤","经典"],
-       desc:"意大利最著名的甜品！咖啡浸透的手指饼干层层叠着马斯卡彭芝士奶油，撒上可可粉，苦甜交织。",
-       img:"1571877227200-a0d98ea607e9",
-       videos:[
-         {title:"这才是提拉米苏最正宗的做法！零难度小白也能",url:"https://www.bilibili.com/video/BV18X4y1M7yS"},
-         {title:"提拉米苏 下午茶 盒子蛋糕 日式",url:"https://www.bilibili.com/video/BV1Xt411b7e2"}
-       ],
-       tips:["正宗做法不用蛋黄糊加热（全熟版更安全）","马斯卡彭芝士不要用奶油芝士替代","手指饼干在咖啡中快速蘸一下即可","冷藏4小时以上风味最佳"]},
-      {id:"it02",name:"意式奶冻",en:"Panna Cotta",emoji:"🍮",diff:"easy",time:"30分钟",tags:["免烤","简单"],
-       desc:"丝滑如丝绸般的意式奶冻，只用淡奶油、糖和吉利丁制作。搭配水果酱汁，简单却令人惊艳。",
-       img:"1470124189816-2d709649f88e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1m7411379Z"}
-       ],
-       tips:["可以加香草荚增加风味","吉利丁用量决定软硬程度","搭配莓果酱汁最经典","脱模时用热水烫一下模具外壁"]},
-      {id:"it03",name:"意式奶香泡芙",en:"Cannoli Siciliani",emoji:"🥧",diff:"medium",time:"90分钟",tags:["油炸","西西里"],
-       desc:"西西里岛的招牌甜品！酥脆的油炸面管填满甜美的里科塔芝士馅，两端装饰开心果碎和蜜饯。",
-       img:"1555507036-ab1f4038024a",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1No4y1W71K"}
-       ],
-       tips:["面皮要擀得很薄才酥脆","用cannoli模具塑形","馅料要现填现吃，否则面皮会软","传统用里科塔芝士做馅"]},
-      {id:"it04",name:"意式炸面团",en:"Bomboloni",emoji:"🍩",diff:"easy",time:"60分钟",tags:["油炸","简单"],
-       desc:"意大利版的甜甜圈！外酥里软，炸好后裹上砂糖，注入奶油馅。是意大利咖啡店的经典点心。",
-       img:"1551024609-bf78b1c0c3c7",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1pg4y147U6"}
-       ],
-       tips:["油温170-180°C炸至金黄","炸好后趁热裹砂糖","用裱花袋注入奶油馅","可以加卡仕达酱或巧克力馅"]},
-      {id:"it05",name:"意式杏仁饼干",en:"Amaretti",emoji:"🍪",diff:"easy",time:"40分钟",tags:["饼干","简单"],
-       desc:"意大利经典杏仁饼干，外脆内软，有浓郁的杏仁香气。常搭配咖啡或甜点食用。",
-       img:"1499636136804-5b8b8e3e7b0e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1t54y1m7AN"}
-       ],
-       tips:["使用杏仁粉而非杏仁碎","表面撒糖粉再烤","烤到边缘微焦即可","密封保存可放2周"]},
-      {id:"it06",name:"潘妮托尼",en:"Panettone",emoji:"🎄",diff:"master",time:"300分钟",tags:["圣诞","面包"],
-       desc:"意大利圣诞传统面包！高耸蓬松的面团中嵌满葡萄干和蜜饯果皮，香气四溢。",
-       img:"1606318811809-e6c1b786a4d8",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1Tp4y1r7is"}
-       ],
-       tips:["面团非常湿粘，建议用机打","发酵时间很长，需要耐心","倒扣晾凉防止塌陷","用十字切口帮助均匀膨胀"]},
-      {id:"it07",name:"西西里卡萨塔",en:"Cassata Siciliana",emoji:"🎂",diff:"hard",time:"180分钟",tags:["经典","西西里"],
-       desc:"西西里岛的骄傲！海绵蛋糕浸透利口酒糖浆，夹着里科塔芝士馅，外层包裹绿色杏仁膏和糖渍水果。",
-       img:"1578985545062-69928b1d9587",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1Hu411y7jo"}
-       ],
-       tips:["杏仁膏可以买现成的","里科塔芝士要提前沥干水分","糖渍水果装饰要色彩丰富","冷藏后切片食用"]}
+      {id:'it01',name:'提拉米苏',en:'Tiramisù',emoji:'☕',diff:'easy',time:'40分钟',tags:['免烤','马斯卡彭','咖啡'],
+       desc:'意大利最著名的甜品！"带我走"——咖啡浸透的手指饼干与马斯卡彭芝士的完美邂逅。',
+       video:{bvid:'BV17f4y1r7Xm',title:'【家庭版提拉米苏】超详细版提拉米苏教程！避免手指饼干浮起来！简单的蛋糕液奶酪糊做法！蛋糕片做法以及手指饼干做法大公开！',author:'大梅烘焙屋',duration:'591'},
+       tips:['使用正宗意式浓缩咖啡','马斯卡彭芝士要室温软化','手指饼干蘸咖啡要快速（1秒）','撒可可粉要最后时刻','冷藏24小时风味最佳']},
+      {id:'it02',name:'意式奶冻',en:'Panna Cotta',emoji:'🍮',diff:'easy',time:'30分钟',tags:['免烤','奶油','果酱'],
+       desc:'意为"煮熟的奶油"，口感丝滑如绸缎，搭配各种水果酱汁，简约而不简单。',
+       video:{bvid:'BV17o4y1y7w4',title:'憨憨意大利厨师长教你制作意式奶冻，奶香浓郁口感超赞！',author:'意大利安德料理',duration:'246'},
+       tips:['吉利丁片要提前冰水泡软','加热奶油时不要沸腾','倒模前过筛更细腻','冷藏至少4小时定型','脱模时用热毛巾敷模具外壁']},
+      {id:'it03',name:'杏仁脆饼',en:'Cantucci / Biscotti',emoji:'🍪',diff:'easy',time:'60分钟',tags:['饼干','杏仁','二次烘烤'],
+       desc:'托斯卡纳的经典饼干，二次烘烤使其酥脆，最适合蘸意式Vin Santo酒享用。',
+       video:{bvid:'BV1jr421M7rc',title:'开心果杏仁意式脆饼，0油配方，超级酥脆！',author:'许许的美食手帐',duration:'235'},
+       tips:['面团要冷藏变硬后才好切','第一次烤至微黄即可','切片要趁热切','第二次低温慢烤至酥脆','杏仁要先烤香']},
+      {id:'it04',name:'西西里炸面卷',en:'Cannoli Siciliani',emoji:'🥧',diff:'medium',time:'90分钟',tags:['油炸','里科塔','西西里'],
+       desc:'西西里岛的标志性甜品，酥脆的油炸面卷管内填满甜美的里科塔芝士馅。',
+       video:{bvid:'BV1JF411z7eq',title:'西西里正宗奶酪甜馅煎饼卷cannoli做法来了！其实和奶油半毛钱关系都没有！',author:'劉傑瑞',duration:'1006'},
+       tips:['面皮要擀得薄而均匀','油炸时用模具定型','里科塔芝士要提前沥干水分','馅料加入巧克力碎和蜜饯','组装前再填馅防止变软']},
+      {id:'it05',name:'意式甜甜圈',en:'Bomboloni',emoji:'🍩',diff:'medium',time:'90分钟',tags:['油炸','酵母','奶油'],
+       desc:'托斯卡纳的圆形甜甜圈，外酥内软，注入各种奶油馅，是意大利咖啡店的经典。',
+       video:{bvid:'BV18z421m7Qt',title:'传统意大利甜甜圈',author:'Cheese奶酪起司',duration:'10:36'},
+       tips:['面团要充分发酵至两倍大','油温控制在170-180°C','炸好后趁热滚砂糖','用裱花袋从侧面注入馅料','馅料可以用卡仕达或奶油']},
+      {id:'it06',name:'千层酥饼',en:'Sfogliatella',emoji:'🥮',diff:'master',time:'300分钟',tags:['起酥','里科塔','那不勒斯'],
+       desc:'那不勒斯的经典千层酥，层层薄如纸的面皮包裹着里科塔芝士馅，制作工艺极其复杂。',
+       video:{bvid:'BV12Z4y1x7Gy',title:'正儿八经的千层蛋挞皮教程，层层起酥，酥到掉渣',author:'狗头要去做饭了',duration:'218'},
+       tips:['面皮要擀到透光','刷油要薄而均匀','卷制时层层叠加','馅料加入 candied peel 增香','烤箱温度要高才能起层']},
+      {id:'it07',name:'西西里蛋糕',en:'Cassata Siciliana',emoji:'🎂',diff:'hard',time:'180分钟',tags:['蛋糕','杏仁','水果'],
+       desc:'西西里岛的复活节传统蛋糕，海绵蛋糕、里科塔芝士、杏仁膏和糖渍水果的华丽组合。',
+       video:{bvid:'BV1jj421Z7Qr',title:'巴洛克女王蛋糕｜西西里卡薩塔｜cassata siciliana',author:'座敷夫人',duration:'4:27'},
+       tips:['杏仁膏要调到合适的软硬度','海绵蛋糕用玫瑰水调味','糖渍水果要色彩丰富','绿色杏仁膏装饰是传统','冷藏后切片更整齐']},
+      {id:'it08',name:'意式杏仁饼',en:'Amaretti',emoji:'🍪',diff:'easy',time:'45分钟',tags:['杏仁','蛋白','免烤'],
+       desc:'意大利最经典的杏仁饼干，外脆内软，只用杏仁粉、蛋白和糖三种原料。',
+       video:{bvid:'BV18E411X7jv',title:'葡萄干坚果意式脆饼biscotti | 每块只有1g糖，少油少糖但好吃！| **Joyce Bakery vol.15',author:'姗胖胖Joyce',duration:'176'},
+       tips:['使用优质杏仁粉','蛋白不要过度打发','面团要冷藏30分钟','烤至底部微焦即可','保存密封罐中保持酥脆']},
+      {id:'it09',name:'意式蛋白霜',en:'Meringhe',emoji:'☁️',diff:'easy',time:'120分钟',tags:['蛋白','烤箱','低糖'],
+       desc:'轻盈如云的意式蛋白霜饼干，入口即化，可以加入各种颜色和风味。',
+       video:{bvid:'BV18u411y7uP',title:'【甜品基础课系列】意式蛋白霜详细制作教程！超稳定的蛋白糖制作方法！高颜值小甜品！',author:'大梅烘焙屋',duration:'262'},
+       tips:['蛋白要打到硬性发泡','糖浆要煮至118°C','低速搅打降温增加稳定性','低温慢烤（90°C）2小时','完全冷却后才酥脆']},
+      {id:'it10',name:'潘妮托尼',en:'Panettone',emoji:'🎄',diff:'master',time:'1440分钟',tags:['面包','果干','圣诞'],
+       desc:'米兰的圣诞传统面包，高耸蓬松的面团中嵌满葡萄干和蜜饯，制作需要3天时间。',
+       video:{bvid:'BV1Tp4y1r7is',title:'意大利圣诞节面包“Panettone潘纳托尼”制作分享',author:'罗德曼先生',duration:'1460'},
+       tips:['天然酵母（biga）提前一天准备','面团含糖量高，发酵慢','倒扣晾凉保持蓬松','用竹签贯穿支撑','切之前用锯齿刀']}
     ]
   },
   {
-    id:"american", name:"美式烘焙", nameEn:"American Baking", emoji:"🇺🇸",
-    img:"1486427941124-98a4194f8498",
-    desc:"美式烘焙以大胆、浓郁、豪爽著称。分量十足、口味丰富，从纽约芝士蛋糕到巧克力曲奇，每一款都让人满足感爆棚。",
+    id:'american', name:'美式烘焙', nameEn:'American Baking', emoji:'🇺🇸', color:3,
+    desc:'美式烘焙大胆豪放，追求浓郁甜蜜的口感，从芝士蛋糕到布朗尼，每一口都是满满的幸福感。',
     desserts:[
-      {id:"us01",name:"纽约芝士蛋糕",en:"New York Cheesecake",emoji:"🍰",diff:"medium",time:"120分钟",tags:["经典","浓郁"],
-       desc:"浓郁厚重的芝士蛋糕，使用奶油芝士、酸奶油和大量鸡蛋。口感密实醇厚，是纽约的标志性甜品。",
-       img:"1524351199432-f330e07be048",
-       videos:[
-         {title:"轻松烤出超浓郁滑顺又无裂痕的美式重乳酪起司蛋糕",url:"https://www.bilibili.com/video/BV1a5411j7bk"},
-         {title:"超越星爸爸的纽约芝士蛋糕，清爽不甜腻",url:"https://www.bilibili.com/video/BV1E34y1Z7dv"}
-       ],
-       tips:["奶油芝士要提前室温软化","所有材料都要室温","水浴法烘烤防止开裂","烤好后关烤箱焖1小时再取出","冷藏过夜风味最佳"]},
-      {id:"us02",name:"肉桂卷",en:"Cinnamon Rolls",emoji:"🌀",diff:"medium",time:"150分钟",tags:["面包","经典"],
-       desc:"松软的面团卷着肉桂糖馅，烤好后淋上奶油芝士糖霜。美式早餐和下午茶的绝对主角。",
-       img:"1606318811809-e6c1b786a4d8",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV178411f7nK"}
-       ],
-       tips:["面团要发酵到两倍大","肉桂糖馅要铺均匀","卷好后冷冻20分钟更好切","烤好后趁热淋糖霜"]},
-      {id:"us03",name:"美式布朗尼",en:"Fudgy Brownie",emoji:"🟫",diff:"easy",time:"50分钟",tags:["巧克力","简单"],
-       desc:"外层微脆、内里湿润浓郁的巧克力方块。是美式烘焙中最简单却最令人上瘾的甜品。",
-       img:"1515023122990-3c1d8198b660",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1bGaZzGEKo"}
-       ],
-       tips:["用黑巧克力比可可粉更浓郁","不要过度搅拌面糊","烤到牙签插入有微湿碎屑","冷藏后切块更整齐"]},
-      {id:"us04",name:"红丝绒蛋糕",en:"Red Velvet Cake",emoji:"❤️",diff:"medium",time:"120分钟",tags:["经典","情人节"],
-       desc:"鲜红色的蛋糕体搭配白色的奶油芝士霜，视觉冲击力极强。口感湿润柔软，微带可可风味。",
-       img:"1586788682527-791b7a5e4a8a",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1xw4m1f7oD"}
-       ],
-       tips:["红色可用食用色素或甜菜根粉","搭配奶油芝士霜最经典","Buttermilk可用牛奶+柠檬汁替代","冷藏后风味更融合"]},
-      {id:"us05",name:"美式苹果派",en:"American Apple Pie",emoji:"🥧",diff:"medium",time:"120分钟",tags:["经典","派"],
-       desc:"美国最具代表性的甜品！酥脆的派皮里填满肉桂苹果馅，配一球香草冰淇淋，就是美国味道。",
-       img:"1535920527002-b35e96722eb9",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1pK4y1j7Kn"}
-       ],
-       tips:["选用偏酸的苹果品种如Granny Smith","苹果切片不要太厚","加肉桂和肉豆蔻增香","表面刷蛋液烤出金黄色"]},
-      {id:"us06",name:"巧克力曲奇",en:"Chocolate Chip Cookies",emoji:"🍪",diff:"easy",time:"30分钟",tags:["饼干","经典"],
-       desc:"美式烘焙的灵魂！外酥内软的曲奇饼干，大块巧克力在口中融化。世界上最好吃的饼干。",
-       img:"1499636136804-5b8b8e3e7b0e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1EoSTYQE1K"}
-       ],
-       tips:["黄油不要完全融化，保持室温软化","面粉不要过度搅拌","冷藏面团24小时风味更佳","烤到边缘微焦中间还软即可"]},
-      {id:"us07",name:"杯子蛋糕",en:"Cupcakes",emoji:"🧁",diff:"easy",time:"60分钟",tags:["简单","派对"],
-       desc:"小巧可爱的杯子蛋糕，松软的蛋糕体上挤着高高的奶油霜。可以自由装饰，是派对必备甜品。",
-       img:"1586788682527-791b7a5e4a8a",
-       videos:[
-         {title:"超完整版杯子蛋糕制作流程",url:"https://www.bilibili.com/video/BV1rE411W73t"}
-       ],
-       tips:["纸杯只装7分满","奶油霜用黄油+糖粉+淡奶油","用1M星形花嘴挤玫瑰花型","可以加食用色素做彩色"]},
-      {id:"us08",name:"香蕉面包",en:"Banana Bread",emoji:"🍌",diff:"easy",time:"70分钟",tags:["面包","简单"],
-       desc:"用熟透的香蕉做的快速面包，湿润松软，香蕉香气浓郁。是最适合新手的烘焙入门之一。",
-       img:"1606318811809-e6c1b786a4d8",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1iL4y1c77V"}
-       ],
-       tips:["用表皮发黑的熟香蕉更甜","可以加核桃碎增加口感","不要过度搅拌面糊","用牙签测试是否烤熟"]}
+      {id:'us01',name:'纽约芝士蛋糕',en:'New York Cheesecake',emoji:'🍰',diff:'medium',time:'120分钟',tags:['芝士','烤箱','经典'],
+       desc:'纽约的标志性甜品！厚实浓郁的芝士蛋糕，使用全奶油芝士和酸奶油，口感醇厚。',
+       video:{bvid:'BV18KthzoE1Q',title:'纽约最好的芝士蛋糕 黑标店配方！重乳酪的完美平衡',author:'鹿柚百宝箱',duration:'553'},
+       tips:['所有材料要室温','芝士要打到顺滑无颗粒','全程低速搅拌避免混入空气','水浴法烘烤防止开裂','冷藏过夜后风味最佳']},
+      {id:'us02',name:'肉桂卷',en:'Cinnamon Rolls',emoji:'🧁',diff:'medium',time:'180分钟',tags:['面包','肉桂','奶油芝士'],
+       desc:'美式早餐的灵魂！松软的面包卷裹着肉桂糖，淋上奶油芝士糖霜，温暖治愈。',
+       video:{bvid:'BV1GV4y1G7rf',title:'【肉桂卷面包】速成教程！免揉，低油糖配方，省时省力轻松搞定！肉桂爱好者速来集合',author:'憨娜好好吃',duration:'156'},
+       tips:['面团要发酵至两倍大','肉桂糖要铺满均匀','卷紧后冷冻30分钟更好切','烤至金黄后立即刷糖霜','糖霜要趁热刷才能渗透']},
+      {id:'us03',name:'布朗尼',en:'Fudgy Brownie',emoji:'🍫',diff:'easy',time:'50分钟',tags:['巧克力','烤箱','一口'],
+       desc:'外层微脆、内心湿润浓郁的巧克力布朗尼，是美式烘焙最简单却最让人上瘾的甜品。',
+       video:{bvid:'BV1wi4y1d7uB',title:'【保姆级教程】小白在家怎么做出好吃的布朗尼？',author:'简简厨房',duration:'537'},
+       tips:['不要过度搅拌面糊','使用优质黑巧克力','烤制时间宁可少不要多','中心微湿是完美状态','完全冷却后再切块']},
+      {id:'us04',name:'红丝绒蛋糕',en:'Red Velvet Cake',emoji:'❤️',diff:'medium',time:'120分钟',tags:['蛋糕','奶油芝士','红色'],
+       desc:'鲜艳红色的丝绒蛋糕配奶油芝士霜，视觉与味觉的双重享受，美国南方的经典。',
+       video:{bvid:'BV1xw4m1f7oD',title:'因为面子引发的血色配方，红丝绒蛋糕',author:'鞑厨高寒',duration:'1634'},
+       tips:['使用可可粉+白醋+小苏打产生红色','真正的红丝绒不是纯红色','奶油芝士霜要打到顺滑','蛋糕层要完全冷却再抹面','冷藏后风味更融合']},
+      {id:'us05',name:'美式苹果派',en:'Apple Pie',emoji:'🥧',diff:'medium',time:'120分钟',tags:['派','苹果','美式经典'],
+       desc:'As American as Apple Pie！双层面皮包裹着肉桂苹果馅，是美国家庭烘焙的象征。',
+       video:{bvid:'BV1nD421V7Q2',title:'只需3秒夺走你嘴角的眼泪！无碳在家实现低温慢烤BBQ',author:'老饭骨',duration:'7:10'},
+       tips:['使用混合苹果品种增加层次','苹果要切均匀薄片','底部刷蛋液防止渗水','顶部开小口透气','派皮要冰硬再擀']},
+      {id:'us06',name:'巧克力豆曲奇',en:'Chocolate Chip Cookies',emoji:'🍪',diff:'easy',time:'30分钟',tags:['饼干','巧克力','经典'],
+       desc:'美国最经典的饼干！外脆内软，大块巧克力在口中融化， Toll House 原始配方最正宗。',
+       video:{bvid:'BV1XzWszKEQN',title:'这个配方我会用一辈子 做法巨简单 抹茶巧克力坚果大软曲奇！',author:'千大吃货的日常',duration:'170'},
+       tips:['黄油要室温软化但不要融化','使用两种糖（白砂糖+红糖）增加层次','面粉不要过度搅拌','冷藏面团24小时风味更佳','烤至边缘微焦中心微软']},
+      {id:'us07',name:'香蕉面包',en:'Banana Bread',emoji:'🍌',diff:'easy',time:'70分钟',tags:['面包','香蕉','快手'],
+       desc:'用熟透的香蕉制作的快速面包，湿润香甜，是美国人消耗过熟香蕉的最佳方式。',
+       video:{bvid:'BV1XY4y187Zy',title:'美式香蕉面包 | 速食面包食谱 Banana bread',author:'EatMoreBread',duration:'4:36'},
+       tips:['香蕉越熟越黑越甜越好','不要过度搅拌面糊','可以加入核桃碎增加口感','用牙签测试是否烤熟','室温保存2天或冷冻']},
+      {id:'us08',name:'青柠派',en:'Key Lime Pie',emoji:'🥧',diff:'easy',time:'60分钟',tags:['派','青柠','免烤'],
+       desc:'佛罗里达的经典甜品，酸甜的青柠凝乳配酥脆的消化饼干底，清爽解腻。',
+       video:{bvid:'BV1154y127rT',title:'【巴比什狂欢宴 E75】教你做《嗜血法医》中的礁岛青柠派【暂未成立字幕组 中英字幕】',author:'LaoxieH',duration:'339'},
+       tips:['使用真正的 Key Lime 汁更正宗','青柠皮屑增加香气','蛋白霜用喷枪烤焦更美观','冷藏4小时以上定型','装饰用青柠片']},
+      {id:'us09',name:'花生酱曲奇',en:'Peanut Butter Cookies',emoji:'🥜',diff:'easy',time:'30分钟',tags:['饼干','花生酱','快手'],
+       desc:'只用花生酱、糖和蛋就能做的经典美式曲奇，表面用叉子压出十字花纹是标志。',
+       video:{bvid:'BV1754y1Q7jf',title:'一个视频学会7种曲奇挤花手法，教科书式教学，建议收藏！',author:'二姐小烤拉烘焙',duration:'431'},
+       tips:['使用天然花生酱更健康','用叉子压出十字花纹是传统','不要过度烤制','刚出炉很软，冷却后变酥','可以加入巧克力碎']},
+      {id:'us10',name:'美式松饼',en:'American Pancakes',emoji:'🥞',diff:'easy',time:'25分钟',tags:['松饼','早餐','快手'],
+       desc:'厚实蓬松的美式松饼，淋上枫糖浆和黄油，是美式早餐的标配。',
+       video:{bvid:'BV1QyBhBTEjS',title:'松软可口的经典美式松饼🥞预拌粉做法包教包会！轻松搞定全家的早餐',author:'主厨广坦',duration:'97'},
+       tips:['不要过度搅拌面糊，有颗粒没关系','但termilk 是蓬松的秘诀','起泡翻面是最佳时机','中小火慢煎','叠放时每层抹黄油']}
     ]
   },
   {
-    id:"german", name:"德式烘焙", nameEn:"German Bäckerei", emoji:"🇩🇪",
-    img:"1509440159-5d9a4a4e2e8e",
-    desc:"德式烘焙以扎实、醇厚著称，善用坚果、水果和香料。从黑森林蛋糕到圣诞面包，每一款都充满温暖的家庭味道。",
+    id:'german', name:'德式烘焙', nameEn:'German Bäckerei', emoji:'🇩🇪', color:4,
+    desc:'德式烘焙扎实醇厚，注重坚果、水果和香料的运用，从黑森林到圣诞面包，充满节日温暖。',
     desserts:[
-      {id:"de01",name:"黑森林蛋糕",en:"Schwarzwälder Kirschtorte",emoji:"🎂",diff:"hard",time:"150分钟",tags:["经典","樱桃"],
-       desc:"德国最著名的蛋糕！巧克力海绵蛋糕层层夹着樱桃和鲜奶油，浸润樱桃白兰地，顶部装饰巧克力碎。",
-       img:"1515023122990-3c1d8198b660",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1zc411A7eY"}
-       ],
-       tips:["正宗做法必须用樱桃白兰地(Kirschwasser)","樱桃可以用罐头或自制","巧克力屑用刮巧克力块获得","奶油要打到硬性发泡才够挺"]},
-      {id:"de02",name:"萨赫蛋糕",en:"Sachertorte",emoji:"🍫",diff:"hard",time:"120分钟",tags:["巧克力","维也纳"],
-       desc:"维也纳的传奇巧克力蛋糕！密实的巧克力海绵夹着杏子果酱，表面覆盖光滑的巧克力镜面。",
-       img:"1578985545062-69928b1d9587",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1xE421j7RJ"}
-       ],
-       tips:["杏子果酱是灵魂，不要省略","巧克力镜面要用高品质黑巧克力","传统配无糖鲜奶油食用","冷藏后切片更整齐"]},
-      {id:"de03",name:"德式碱水包",en:"Laugengebäck / Pretzel",emoji:"🥨",diff:"medium",time:"90分钟",tags:["面包","经典"],
-       desc:"德国面包房的招牌！浸泡碱水后面包表面形成独特的棕色光泽和风味，内里柔软有嚼劲。",
-       img:"1509440159-5d9a4a4e2e8e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1Pf4y1U7yU"}
-       ],
-       tips:["碱水浓度3-4%，戴手套操作","浸泡时间15-30秒即可","割口要深才能形成漂亮裂纹","烤箱要提前预热到220°C"]},
-      {id:"de04",name:"德式蜂蜜蛋糕",en:"Lebkuchen",emoji:"🍯",diff:"medium",time:"120分钟",tags:["圣诞","香料"],
-       desc:"德国纽伦堡的圣诞传统蛋糕！使用大量蜂蜜和香料（肉桂、丁香、肉豆蔻），风味独特浓郁。",
-       img:"1606318811809-e6c1b786a4d8",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1xJ411x76n"}
-       ],
-       tips:["香料要提前混合陈化风味更佳","蜂蜜加热后更容易操作","表面涂巧克力或糖霜","密封保存2周后风味最佳"]},
-      {id:"de05",name:"德式蜂刺蛋糕",en:"Bienenstich",emoji:"🐝",diff:"hard",time:"150分钟",tags:["奶油","经典"],
-       desc:"蜂蜜杏仁装饰的酵母蛋糕，切开后夹着香草奶油馅。名字来源于传说中被蜜蜂蜇到的面包师。",
-       img:"1488477181946-6428a0291777",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV11J411z7DX"}
-       ],
-       tips:["杏仁要在蜂蜜黄油中炒至金黄","蛋糕体用酵母发酵更松软","奶油馅用卡仕达酱+淡奶油","装饰杏仁要趁热贴上去"]}
+      {id:'de01',name:'黑森林蛋糕',en:'Black Forest Cake',emoji:'🌲',diff:'hard',time:'150分钟',tags:['巧克力','樱桃','奶油'],
+       desc:'德国最著名的蛋糕！巧克力海绵、樱桃、鲜奶油和樱桃白兰地的经典组合。',
+       video:{bvid:'BV1zc411A7eY',title:'【简简厨房】黑森林蛋糕的殿堂级教程',author:'简简厨房',duration:'606'},
+       tips:['使用黑樱桃罐头保留汁液','樱桃白兰地是灵魂调料','奶油要打到硬挺','巧克力屑要刮自巧克力块','每层都要刷樱桃糖浆']},
+      {id:'de02',name:'苹果卷',en:'Apfelstrudel',emoji:'🍎',diff:'hard',time:'120分钟',tags:['起酥','苹果','奥地利'],
+       desc:'奥地利的国宝级甜品，薄如纸的面皮包裹着肉桂苹果馅，撒上糖粉享用。',
+       video:{bvid:'BV1djiQBFELS',title:'德式苹果桂皮卷Apfelstrudel 家常做法',author:'德国伙夫和汉娜',duration:'67'},
+       tips:['面皮要拉到透光','苹果要用酸味品种','加入葡萄干和面包屑吸汁','刷融化的黄油增加酥脆','撒糖粉要趁热']},
+      {id:'de03',name:'圣诞面包',en:'Stollen',emoji:'🎄',diff:'hard',time:'300分钟',tags:['面包','果干','圣诞'],
+       desc:'德累斯顿的圣诞传统面包，富含干果和杏仁，裹着厚厚的糖粉，象征襁褓中的耶稣。',
+       video:{bvid:'BV1o64y1G7zr',title:'德国圣诞面包-史多伦 Stollen',author:'做面包的Even',duration:'5:52'},
+       tips:['果干要提前用朗姆酒浸泡','面团要充分发酵','中间折入杏仁膏条','烤好后刷融化的黄油','裹厚糖粉保存']},
+      {id:'de04',name:'萨赫蛋糕',en:'Sachertorte',emoji:'🍫',diff:'hard',time:'150分钟',tags:['巧克力','杏子酱','维也纳'],
+       desc:'维也纳的传奇巧克力蛋糕，1832年由 Franz Sacher 发明，杏子酱夹心的巧克力蛋糕。',
+       video:{bvid:'BV11G41167CW',title:'[4K] 萨赫蛋糕的食谱与做法：世界公认第一名好吃的巧克力蛋糕，一起来复刻萨赫酒店传承两百年的经典 - 食不相瞒/糖饺子',author:'糖餃子',duration:'1230'},
+       tips:['使用优质黑巧克力','杏子酱要加热过滤再涂','巧克力镜面要光滑','切之前要完全冷却','配无糖鲜奶油享用']},
+      {id:'de05',name:'蜂蜇蛋糕',en:'Bienenstich',emoji:'🐝',diff:'medium',time:'120分钟',tags:['蜂蜜','杏仁','奶油'],
+       desc:'意为"蜂蜇"，蜂蜜杏仁 topping 的酵母蛋糕，中间夹香草奶油馅，德国咖啡馆经典。',
+       video:{bvid:'BV15m4y11739',title:'【搬运】蜂蛰蛋糕 Cut & Bake with Debbie',author:'petruseau',duration:'419'},
+       tips:['蜂蜜杏仁 topping 要烤至金黄','酵母蛋糕要充分发酵','奶油馅用卡仕达+鲜奶油','杏仁片要铺均匀','组装前蛋糕要完全冷却']},
+      {id:'de06',name:'德式姜饼',en:'Lebkuchen',emoji:'🏠',diff:'medium',time:'180分钟',tags:['姜饼','香料','圣诞'],
+       desc:'纽伦堡的圣诞传统姜饼，使用大量香料和坚果，表面裹糖霜或巧克力。',
+       video:{bvid:'BV1N54y1B77D',title:'【bamix食谱】制作姜饼必备——姜饼香料',author:'Bamix',duration:'20'},
+       tips:['香料混合是灵魂（肉桂、丁香、肉豆蔻等）','使用 Oblaten 纸做底','蜂蜜增加湿润度','装饰糖霜要完全干燥','密封保存数周更入味']},
+      {id:'de07',name:'德式奶酪蛋糕',en:'Käsekuchen',emoji:'🍰',diff:'medium',time:'90分钟',tags:['夸克芝士','蛋糕','烤箱'],
+       desc:'使用德国特产 Quark 芝士制作的轻盈奶酪蛋糕，比美式更清爽，底部是短脆饼底。',
+       video:{bvid:'BV1CP411c7Dx',title:'德国芝士蛋糕',author:'伊琳娜的食譜',duration:'3:12'},
+       tips:['Quark 可用希腊酸奶替代','加入柠檬皮屑增香','底部用黄油饼干碎','低温慢烤防止开裂','冷藏后口感最佳']},
+      {id:'de08',name:'樱桃蛋糕',en:'Kirschkuchen',emoji:'🍒',diff:'medium',time:'90分钟',tags:['樱桃','蛋糕','烤箱'],
+       desc:'德国最常见的家庭烘焙蛋糕，松软的海绵蛋糕中嵌满新鲜樱桃，简单却令人满足。',
+       video:{bvid:'BV1op4y1S76A',title:'【Coris】樱桃磅蛋糕~|Cherry Pound Cake Recipes',author:'Minthe薄荷',duration:'494'},
+       tips:['使用新鲜或罐头黑樱桃','樱桃要沥干水分','面糊中可以加入杏仁粉','撒糖粉装饰','配茶或咖啡享用']}
     ]
   },
   {
-    id:"british", name:"英式烘焙", nameEn:"British Baking", emoji:"🇬🇧",
-    img:"",
-    desc:"英式烘焙温暖朴实，充满家的味道。从维多利亚海绵到司康饼，是英式下午茶的灵魂所在。",
+    id:'british', name:'英式烘焙', nameEn:'British Baking', emoji:'🇬🇧', color:5,
+    desc:'英式烘焙温暖质朴，从维多利亚海绵到司康，是英式下午茶文化的核心，简约而优雅。',
     desserts:[
-      {id:"uk01",name:"维多利亚海绵",en:"Victoria Sponge Cake",emoji:"🎂",diff:"easy",time:"60分钟",tags:["经典","简单"],
-       desc:"英国最经典的蛋糕！以维多利亚女王命名，两层松软的海绵蛋糕夹着奶油和果酱，简单却令人满足。",
-       img:"1488477181946-6428a0291777",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1NS4y1F78X"}
-       ],
-       tips:["传统用黄油糖霜和覆盆子果酱","蛋糕要烤到金黄有弹性","中间夹层要均匀","表面撒糖粉装饰"]},
-      {id:"uk02",name:"英式司康",en:"English Scones",emoji:"🫓",diff:"easy",time:"30分钟",tags:["下午茶","经典"],
-       desc:"英式下午茶的灵魂！外酥内软的司康饼，搭配凝脂奶油(clotted cream)和果酱，是英国文化的象征。",
-       img:"1555507036-ab1f4038024a",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1EW41117Fs"}
-       ],
-       tips:["黄油要冰冷的才能做出层次","不要过度揉面团","用圆形切模直上直下切","烤箱预热到220°C高温快烤"]},
-      {id:"uk03",name:"太妃糖布丁",en:"Sticky Toffee Pudding",emoji:"🍮",diff:"medium",time:"90分钟",tags:["经典","温暖"],
-       desc:"英国最受欢迎的甜品之一！湿润的枣泥海绵蛋糕浇上温热的太妃糖酱汁，冬天吃最幸福。",
-       img:"1470124189816-2d709649f88e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1PX4y1a7Do"}
-       ],
-       tips:["枣泥要提前泡软再打碎","太妃糖酱用红糖+黄油+奶油","趁热浇酱汁最好吃","配香草冰淇淋更完美"]},
-      {id:"uk04",name:"苏格兰黄油饼",en:"Scottish Shortbread",emoji:"🍪",diff:"easy",time:"40分钟",tags:["饼干","简单"],
-       desc:"只用三种原料——黄油、糖、面粉——就能做出的经典饼干。酥脆浓郁，黄油香气四溢。",
-       img:"1499636136804-5b8b8e3e7b0e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1eV411z7zk"}
-       ],
-       tips:["用优质黄油，比例要高","不要过度搅拌","烤到淡金色即可","趁热用刀切分，冷却后变硬"]},
-      {id:"uk05",name:"柠檬糖霜蛋糕",en:"Lemon Drizzle Cake",emoji:"🍋",diff:"easy",time:"60分钟",tags:["柠檬","简单"],
-       desc:"英国国民蛋糕！松软的柠檬海绵蛋糕淋上柠檬糖霜，清新酸甜，是英国咖啡馆的必备款。",
-       img:"1568571780765-9276ac8b75a2",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV18f4y1h7EK"}
-       ],
-       tips:["蛋糕烤好后趁热戳孔淋糖霜","柠檬汁和糖的比例1:2","可以用柠檬皮屑增香","冷藏后风味更佳"]}
+      {id:'uk01',name:'维多利亚海绵',en:'Victoria Sponge',emoji:'🎂',diff:'easy',time:'60分钟',tags:['蛋糕','奶油','果酱'],
+       desc:'以维多利亚女王命名的经典英式蛋糕，松软的海绵夹着奶油和草莓果酱，英式下午茶必备。',
+       video:{bvid:'BV1Ai4y1R7vP',title:'【保姆级教程】小白在家怎么做出好吃的海绵蛋糕？',author:'简简厨房',duration:'446'},
+       tips:['黄油和糖要充分打发','鸡蛋要逐个加入','使用草莓果酱和打发奶油','蛋糕要烤至金黄有弹性','撒糖粉装饰']},
+      {id:'uk02',name:'英式司康',en:'Scones',emoji:'🧁',diff:'easy',time:'30分钟',tags:['司康','下午茶','快手'],
+       desc:'英式下午茶的绝对主角！外酥内软的司康，掰开后抹上凝脂奶油和果酱，是英国人的骄傲。',
+       video:{bvid:'BV1aP4y1P7nA',title:'经典原味司康｜烘焙小白入门甜品，配方绝了',author:'阿浓吃什么',duration:'95'},
+       tips:['黄油要冰硬用手指搓入面粉','不要过度揉面','烤箱要充分预热','烤至金黄有弹性','搭配 Clotted Cream 和果酱']},
+      {id:'uk03',name:'太妃糖布丁',en:'Sticky Toffee Pudding',emoji:'🍮',diff:'medium',time:'90分钟',tags:['枣子','焦糖','烤箱'],
+       desc:'英国最受欢迎的甜品之一！湿润的枣子海绵蛋糕淋上温热的太妃糖酱，冬日暖心之选。',
+       video:{bvid:'BV1ZSzAYCEpN',title:'挑战全网最好吃的米布丁做法！虽然没人这样教过',author:'阿晨吃饱了',duration:'67'},
+       tips:['枣子要用热水泡软打泥','太妃糖酱用红糖和黄油制作','趁热浇酱食用','可以加入姜粉增加风味','配香草冰淇淋更佳']},
+      {id:'uk04',name:'英式水果蛋糕',en:'English Trifle',emoji:'🍰',diff:'easy',time:'40分钟',tags:['水果','奶油','分层'],
+       desc:'英式经典分层甜品，海绵蛋糕、水果、果冻、卡仕达和奶油层层叠加，色彩缤纷。',
+       video:{bvid:'BV1JV411w71c',title:'店售158元的奶油水果蛋糕！双重夹心奶油水果蛋糕教程',author:'大梅烘焙屋',duration:'481'},
+       tips:['层次要分明美观','海绵蛋糕要刷雪莉酒','水果要选色彩丰富的','卡仕达要完全冷却','最后撒碎杏仁装饰']},
+      {id:'uk05',name:'柠檬蛋糕',en:'Lemon Drizzle Cake',emoji:'🍋',diff:'easy',time:'60分钟',tags:['柠檬','蛋糕','快手'],
+       desc:'英国最家喻户晓的蛋糕！松软的柠檬海绵淋上柠檬糖汁，清新酸甜。',
+       video:{bvid:'BV1eC411L7Zb',title:'多用途柠檬凝乳食谱',author:'手抖的麦片大叔',duration:'4:13'},
+       tips:['使用大量柠檬皮屑','糖汁要在蛋糕热的时候刷','刷两次糖汁更入味','不要过度搅拌面糊','保存密封罐中']},
+      {id:'uk06',name:'苏格兰黄油饼',en:'Shortbread',emoji:'🍪',diff:'easy',time:'40分钟',tags:['黄油','饼干','经典'],
+       desc:'苏格兰的国宝级饼干，只用黄油、糖和面粉三种原料，口感酥脆，黄油香气浓郁。',
+       video:{bvid:'BV18J411L7sx',title:'零基础烘焙小白必学的经典苏格兰黄油酥饼Scottish Shortbread',author:'花总爱厨房',duration:'609'},
+       tips:['使用优质黄油（含盐或无盐均可）','黄油与面粉用手指搓匀','不要过度揉面','低温慢烤保持颜色浅','烤至边缘微金即可']},
+      {id:'uk07',name:'约克郡布丁',en:'Yorkshire Pudding',emoji:'🥧',diff:'medium',time:'40分钟',tags:['面糊','烤箱','配菜'],
+       desc:'英国周日烤肉的传统配菜，外酥内空的烤面糊，可以填入肉汁或浓汤。',
+       video:{bvid:'BV1PX4y1a7Do',title:'完美的 Sticky Toffee Pudding 太妃糖布丁制作教学',author:'大津号与星星果的小屋',duration:'8:17'},
+       tips:['面糊要提前30分钟做好冷藏','模具要刷热油入炉','烤箱要提前预热到最高温','不要开门查看','烤至金黄酥脆']},
+      {id:'uk08',name:'英式松饼',en:'Crumpets',emoji:'🥞',diff:'medium',time:'60分钟',tags:['松饼','酵母','早餐'],
+       desc:'英式早餐经典，表面布满气孔的松软面饼，抹上黄油和果酱，配一杯英式红茶。',
+       video:{bvid:'BV12K4y1N7B4',title:'[4K] 英国司康松饼食谱与做法：试试看英国女王御厨传授的配方吧！ - 食不相瞒/糖饺子',author:'糖餃子',duration:'819'},
+       tips:['面糊要稀，像浓稠的奶油','使用环形模具塑形','单面煎至表面出现气孔','翻面煎至金黄','趁热吃最佳']}
     ]
   },
   {
-    id:"nordic", name:"北欧烘焙", nameEn:"Nordic Baking", emoji:"❄️",
-    img:"1606318811809-e6c1b786a4d8",
-    desc:"北欧烘焙以简约、自然著称，善用香料和浆果。在寒冷的北欧，烘焙是温暖心灵的最佳方式。",
+    id:'nordic', name:'北欧烘焙', nameEn:'Nordic Baking', emoji:'❄️', color:6,
+    desc:'北欧烘焙融合了简约美学与天然食材，肉桂、浆果和谷物是主角，温暖而治愈。',
     desserts:[
-      {id:"no01",name:"瑞典肉桂卷",en:"Kanelbulle",emoji:"🌀",diff:"medium",time:"120分钟",tags:["肉桂","经典"],
-       desc:"瑞典的国宝级甜品！每年10月4日是瑞典的肉桂卷日。柔软的面团卷着肉桂糖馅，顶部装饰珍珠糖。",
-       img:"1606318811809-e6c1b786a4d8",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV123411j7Sb"}
-       ],
-       tips:["加入小豆蔻(cardamom)更正宗","面团要发酵到两倍大","切成厚片后交叉扭成花形","表面刷蛋液撒珍珠糖"]},
-      {id:"no02",name:"丹麦酥",en:"Danish Pastry",emoji:"🥐",diff:"master",time:"240分钟",tags:["开酥","经典"],
-       desc:"丹麦的骄傲！层层酥脆的开酥面团包裹着各种馅料。与法式可颂不同，丹麦酥通常含鸡蛋，口感更丰富。",
-       img:"1555507036-ab1f4038024a",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1244y1G7vU"}
-       ],
-       tips:["开酥方法类似可颂但面团含鸡蛋","可以做成各种形状和馅料","常用杏子果酱做底","烤好后淋糖霜装饰"]},
-      {id:"no03",name:"公主蛋糕",en:"Prinsesstårta",emoji:"👑",diff:"hard",time:"180分钟",tags:["奶油","瑞典"],
-       desc:"瑞典的国民蛋糕！海绵蛋糕夹着奶油馅和覆盆子果酱，外层包裹绿色杏仁膏，顶部装饰粉色玫瑰。",
-       img:"1586788682527-791b7a5e4a8a",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1Nm4beUEH2"}
-       ],
-       tips:["杏仁膏要染成浅绿色","奶油馅用卡仕达+淡奶油","中间夹覆盆子果酱","顶部用杏仁膏做玫瑰花装饰"]},
-      {id:"no04",name:"挪威华夫饼",en:"Norwegian Waffle",emoji:"🧇",diff:"easy",time:"30分钟",tags:["简单","经典"],
-       desc:"挪威的心形华夫饼！比美式华夫饼更薄更软，通常搭配酸奶油和果酱，是北欧的国民小吃。",
-       img:"1567620905862-fe2e4a1c5f9b",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1GS4y1e75y"}
-       ],
-       tips:["加入小豆蔻粉更正宗","用蛋黄使口感更丰富","搭配酸奶油+草莓酱最经典","用心形华夫饼模具"]}
+      {id:'no01',name:'瑞典肉桂卷',en:'Kanelbulle',emoji:'🌀',diff:'medium',time:'150分钟',tags:['肉桂','面包','瑞典'],
+       desc:'瑞典的国民甜品！每年10月4日是瑞典肉桂卷日，松软的面包卷裹着肉桂糖和珍珠糖。',
+       video:{bvid:'BV1Ap4y1C7F6',title:'松软香甜的芬兰肉桂面包卷，《海鸥食堂》同款',author:'Duidui-Finland',duration:'6:13'},
+       tips:['肉桂要用锡兰肉桂更正宗','打结造型是瑞典传统','表面刷蛋液撒珍珠糖','发酵要充分才能松软','趁热吃配咖啡'},
+      {id:'no02',name:'丹麦酥',en:'Danish Pastry',emoji:'🥐',diff:'master',time:'360分钟',tags:['起酥','黄油','丹麦'],
+       desc:'丹麦的起酥面包，比可颂更丰富的层次和馅料，可以加入各种水果和奶油。',
+       video:{bvid:'BV1244y1G7vU',title:'杏仁丹麦酥 | 丹麦面团制作方式 | Danish Pastry',author:'EatMoreBread',duration:'666'},
+       tips:['起酥方法类似可颂但更多折叠','可以加入卡仕达馅和水果','鸡蛋水刷面增加光泽','烤箱温度要高才能起层','丹麦人叫它 Wienerbrød']},
+      {id:'no03',name:'公主蛋糕',en:'Prinsesstårta',emoji:'👑',diff:'hard',time:'180分钟',tags:['蛋糕','奶油','瑞典'],
+       desc:'瑞典的皇家蛋糕，海绵蛋糕夹着奶油和覆盆子果酱，外裹绿色杏仁膏，顶部装饰。',
+       video:{bvid:'BV1L54y1K7AW',title:'瑞典公主蛋糕(Fumie\'s Recipe)',author:'Cheese奶酪起司',duration:'12:56'},
+       tips:['杏仁膏要调到合适的绿色','海绵蛋糕要烤得薄','奶油馅要打至硬挺','杏仁膏要擀得薄而均匀','顶部用糖花装饰']},
+      {id:'no04',name:'挪威华夫饼',en:'Norwegian Waffles',emoji:'🧇',diff:'easy',time:'30分钟',tags:['华夫饼','奶油','快手'],
+       desc:'挪威的心形华夫饼，比美式更薄更软，配酸奶油、果酱和棕色奶酪。',
+       video:{bvid:'BV1St4y1H72N',title:'如何制作完美的比利时华夫饼',author:'Minthe薄荷',duration:'2:49'},
+       tips:['使用心形华夫饼模具','加入小豆蔻增加风味','配 Brunost（棕色奶酪）最正宗','也可以配酸奶油和果酱','趁热吃口感最佳']},
+      {id:'no05',name:'蓝莓派',en:'Blueberry Pie',emoji:'🫐',diff:'easy',time:'70分钟',tags:['蓝莓','派','北欧'],
+       desc:'北欧森林的馈赠，野生蓝莓制作的经典派，酸甜可口，配一球香草冰淇淋。',
+       video:{bvid:'BV1mEGizFEk4',title:'难怪最近蓝莓吐司爆火｜原来这么好吃！结合了很多姐妹的失败经验，总结出来的配方，不会发不起来！一次成功，梦幻的紫色，好漂亮，关键是酸酸甜甜的太好吃了！',author:'米娅吃什么',duration:'124'},
+       tips:['使用野生蓝莓风味更浓郁','加入柠檬汁提亮风味','派皮要冰硬再擀','表面刷蛋液增加光泽','撒粗糖增加口感']},
+      {id:'no06',name:'藏红花面包',en:'Lussekatt',emoji:'🌟',diff:'medium',time:'120分钟',tags:['面包','藏红花','圣诞'],
+       desc:'瑞典圣露西亚节的传统面包，金黄色的藏红花面包编成S形，顶部放葡萄干。',
+       video:{bvid:'BV1sr4y1T7h7',title:'伊朗婆婆教你：伊朗正宗藏红花米饭',author:'中伊夫妻',duration:'321'},
+       tips:['藏红花要提前浸泡','面团会呈现美丽的金黄色','编S形时两端要细','葡萄干放在卷曲处','烤箱温度不要太高']}
     ]
   },
   {
-    id:"spanish", name:"西班牙烘焙", nameEn:"Repostería Española", emoji:"🇪🇸",
-    img:"1551024609-bf78b1c0c3c7",
-    desc:"西班牙甜品热情奔放，善用杏仁、蜂蜜和柑橘。从吉拿棒到加泰罗尼亚焦糖，每一款都充满了阳光的味道。",
+    id:'spanish', name:'西班牙烘焙', nameEn:'Spanish Repostería', emoji:'🇪🇸', color:7,
+    desc:'西班牙甜品热情奔放，融合了摩尔人和基督教的文化遗产，杏仁、蜂蜜和柑橘是灵魂。',
     desserts:[
-      {id:"es01",name:"吉拿棒",en:"Churros",emoji:"🥖",diff:"easy",time:"40分钟",tags:["油炸","经典"],
-       desc:"西班牙国民小吃！金黄酥脆的油炸面团条，蘸上浓稠的热巧克力酱，是马德里街头最幸福的味道。",
-       img:"1551024609-bf78b1c0c3c7",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1np4y1D73H"}
-       ],
-       tips:["面糊要浓稠到能画出线条","用星形花嘴挤出更有纹理","油温180°C炸至金黄","搭配浓稠热巧克力酱最正宗"]},
-      {id:"es02",name:"圣地亚哥蛋糕",en:"Tarta de Santiago",emoji:"🟡",diff:"easy",time:"50分钟",tags:["杏仁","免烤"],
-       desc:"西班牙加利西亚的经典蛋糕！只用杏仁粉、鸡蛋、糖和柠檬皮制作，表面撒糖粉装饰圣地亚哥十字。",
-       img:"1515023122990-3c1d8198b660",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1iK421k7JZ"}
-       ],
-       tips:["用优质杏仁粉口感更好","柠檬皮屑增加清新香气","烤到表面微焦即可","用模板撒糖粉做十字图案"]},
-      {id:"es03",name:"加泰罗尼亚焦糖",en:"Crema Catalana",emoji:"🍮",diff:"easy",time:"40分钟",tags:["经典","焦糖"],
-       desc:"加泰罗尼亚版本的焦糖布丁！与法式Crème Brûlée不同，使用玉米淀粉增稠，常加柠檬和肉桂调味。",
-       img:"1470124189816-2d709649f88e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1Ns41117eP"}
-       ],
-       tips:["与法式焦糖布丁的区别是加了玉米淀粉","柠檬皮和肉桂是灵魂调味","用喷枪炙烤焦糖层","冷藏后风味更佳"]}
+      {id:'es01',name:'吉拿棒',en:'Churros',emoji:'🥖',diff:'medium',time:'45分钟',tags:['油炸','巧克力','街头'],
+       desc:'西班牙的国民街头小吃！金黄酥脆的油炸面棒，蘸着浓郁的热巧克力酱享用。',
+       video:{bvid:'BV1Ub411B77U',title:'【中字】烘烤吉拿棒 Baked Churros',author:'Hildakoaren',duration:'455'},
+       tips:['面糊要稠到可以挤出成型','油温控制在180°C','使用星形裱花嘴挤出','炸至金黄酥脆','配热巧克力酱蘸食']},
+      {id:'es02',name:'圣地亚哥蛋糕',en:'Tarta de Santiago',emoji:'🥜',diff:'easy',time:'50分钟',tags:['杏仁','免面粉','加利西亚'],
+       desc:'加利西亚的千年传统蛋糕，只用杏仁粉、鸡蛋和糖制作，无面粉，表面撒 Santiago 十字。',
+       video:{bvid:'BV1WagxzXEYk',title:'如何制作超级美味的太妃糖布丁',author:'吉百士食品技术聚合',duration:'7:29'},
+       tips:['使用优质杏仁粉','可以用杏仁碎增加口感','表面用 Santiago 十字模板撒糖粉','烤至表面金黄','配加利西亚酒享用']},
+      {id:'es03',name:'加泰罗尼亚焦糖',en:'Crema Catalana',emoji:'🍮',diff:'easy',time:'60分钟',tags:['蛋奶','焦糖','加泰罗尼亚'],
+       desc:'加泰罗尼亚的圣周传统甜品，类似 Crème Brûlée 但使用玉米淀粉增稠，加入柠檬皮和肉桂。',
+       video:{bvid:'BV1sU4y1H7s6',title:'意大利厨师长教你加泰罗尼亚焦糖布丁，免烤箱超简单！',author:'意大利安德料理',duration:'317'},
+       tips:['使用玉米淀粉而非吉利丁','加入柠檬皮和肉桂增香','焦糖要最后时刻用喷枪做','冷藏后风味最佳','用特制的铁片加热焦糖更传统']},
+      {id:'es04',name:'西班牙油饼',en:'Polvorones',emoji:'🍪',diff:'easy',time:'40分钟',tags:['杏仁','黄油','圣诞'],
+       desc:'安达卢西亚的圣诞传统饼干，入口即化，使用大量猪油/黄油和杏仁粉。',
+       video:{bvid:'BV1PX4y1a7Do',title:'完美的 Sticky Toffee Pudding 太妃糖布丁制作教学',author:'大津号与星星果的小屋',duration:'8:17'},
+       tips:['使用猪油更正宗（也可用黄油）','面粉要提前烤熟','面团要非常松散','烤至微黄即可','用糖粉包裹保存']},
+      {id:'es05',name:'西班牙蛋挞',en:'Flan de Huevo',emoji:'🍮',diff:'easy',time:'60分钟',tags:['蛋奶','焦糖','经典'],
+       desc:'西班牙家庭最常见的甜品，丝滑的蛋奶布丁配焦糖汁，简约而令人满足。',
+       video:{bvid:'BV1tt411q7rN',title:'超完美的蛋挞液配方，无需淡奶油，在家就能轻松做出KFC的蛋挞',author:'家味美食',duration:'105'},
+       tips:['焦糖要煮至琥珀色','蛋奶液要过筛','蒸烤温度要低','完全冷却后脱模','冷藏后口感更佳']},
+      {id:'es06',name:'西班牙油条配巧克力',en:'Churros con Chocolate',emoji:'🍫',diff:'medium',time:'50分钟',tags:['油炸','巧克力','经典'],
+       desc:'马德里最经典的下午茶组合，热腾腾的吉拿棒蘸着浓稠的西班牙热巧克力。',
+       video:{bvid:'BV13K63BJEox',title:'自制巧克力酱！做法简单，搅一搅就能成功',author:'杨枝甘露三分甜-',duration:'62'},
+       tips:['巧克力酱要用可可粉和玉米淀粉增稠','西班牙热巧克力比法式更浓稠','吉拿棒要趁热蘸','撒糖粉增加甜度','用高脚杯盛巧克力更传统']}
     ]
   },
   {
-    id:"chinese", name:"中式烘焙", nameEn:"Chinese Baking", emoji:"🇨🇳",
-    img:"1563729784474-77eb91f3f2c3",
-    desc:"中式甜品历史悠久、种类繁多，从传统糕点到新式创意，融合了东方的含蓄之美与现代的精致工艺。",
+    id:'turkish', name:'土耳其甜品', nameEn:'Turkish Şerbetli', emoji:'🇹🇷', color:8,
+    desc:'土耳其甜品深受奥斯曼帝国影响，大量使用糖浆浸泡，坚果和玫瑰水是标志性风味。',
     desserts:[
-      {id:"cn01",name:"蛋黄酥",en:"Egg Yolk Pastry",emoji:"🥮",diff:"medium",time:"120分钟",tags:["传统","酥皮"],
-       desc:"中式酥皮点心的代表！层层酥脆的外皮包裹着红豆沙和咸蛋黄，甜咸交织，回味无穷。",
-       img:"1563729784474-77eb91f3f2c3",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1F3411D7k4"}
-       ],
-       tips:["油皮和水皮要充分松弛","包馅时收口要捏紧","咸蛋黄要提前喷酒烤熟","刷蛋液要薄而均匀"]},
-      {id:"cn02",name:"桂花糕",en:"Osmanthus Cake",emoji:"🌼",diff:"easy",time:"60分钟",tags:["传统","清甜"],
-       desc:"以桂花和糯米粉为主料的传统糕点，清香扑鼻，口感软糯Q弹，是江南地区的经典甜品。",
-       img:"1563729784474-77eb91f3f2c3",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1cU4y1N7pR"}
-       ],
-       tips:["用新鲜桂花或干桂花都可以","糯米粉和澄粉比例要准确","蒸的时候要盖保鲜膜防滴水","冷藏后切块更整齐"]},
-      {id:"cn03",name:"老婆饼",en:"Sweetheart Pastry",emoji:"🥧",diff:"medium",time:"90分钟",tags:["传统","广式"],
-       desc:"广式经典酥皮点心！外皮酥脆掉渣，内馅是冬瓜糖和糯米做的甜馅，是广东茶楼的必点款。",
-       img:"1555507036-ab1f4038024a",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1S5411s7MR"}
-       ],
-       tips:["内馅要用糯米粉炒至粘稠","酥皮折叠层次要分明","烤到表面金黄即可","趁热吃口感最好"]},
-      {id:"cn04",name:"绿豆糕",en:"Mung Bean Cake",emoji:"🟢",diff:"easy",time:"50分钟",tags:["传统","清凉"],
-       desc:"经典的中式清凉糕点，细腻的绿豆沙压制成型，入口即化，是夏日消暑的最佳选择。",
-       img:"1563729784474-77eb91f3f2c3",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1nt4y1y7f2"}
-       ],
-       tips:["绿豆要提前浸泡去皮","炒豆沙时火候要小","用模具压出花纹更美观","密封冷藏保存"]},
-      {id:"cn05",name:"鲜花饼",en:"Rose Flower Cake",emoji:"🌹",diff:"medium",time:"90分钟",tags:["云南","鲜花"],
-       desc:"云南特产！酥脆的饼皮包裹着玫瑰花瓣和蜂蜜做的馅料，花香四溢，是伴手礼的首选。",
-       img:"1568571780765-9276ac8b75a2",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV11M411c7wn"}
-       ],
-       tips:["用可食用玫瑰花瓣","馅料加蜂蜜和白糖腌制","饼皮要擀得薄而均匀","烤到表面微黄即可"]}
+      {id:'tr01',name:'果仁蜜饼',en:'Baklava',emoji:'🍯',diff:'master',time:'180分钟',tags:['起酥','坚果','糖浆'],
+       desc:'奥斯曼帝国的甜品之王！层层酥皮夹着碎核桃/开心果，浇上蜂蜜糖浆，甜蜜至极。',
+       video:{bvid:'BV1Na4y1J7eF',title:'土耳其著名糕点——巴克拉瓦（果仁蜜饼）的制作方法',author:'洪太吉',duration:'657'},
+       tips:['酥皮要刷足量黄油','坚果要切细碎','糖浆要完全冷却后浇','切成菱形或方形','开心果版本最正宗']},
+      {id:'tr02',name:'土耳其米布丁',en:'Sütlaç',emoji:'🍚',diff:'easy',time:'60分钟',tags:['米','牛奶','烤箱'],
+       desc:'土耳其版的米布丁，在烤箱中烤至表面焦黄，奶香浓郁，是土耳其最常见的家庭甜品。',
+       video:{bvid:'BV1TD4y1g7z7',title:'配料简单，制作方便的土耳其米布丁Turkish Rice Pudding | 土耳其美食',author:'Baotian宝田',duration:'181'},
+       tips:['米要煮至非常软烂','使用全脂牛奶更浓郁','烤箱烤至表面焦黄','可以加入玫瑰水增香','冷热皆宜']},
+      {id:'tr03',name:'土耳其蜜球',en:'Lokma',emoji:'🍩',diff:'medium',time:'60分钟',tags:['油炸','糖浆','街头'],
+       desc:'土耳其的油炸蜜球，炸至金黄后浸泡在糖浆中，街头摊位现炸现卖，外甜内软。',
+       video:{bvid:'BV1rbXsYyEAZ',title:'超满足的鸡蛋吃法❗️做法巨简单｜土耳其蛋',author:'米其霖Cook',duration:'113'},
+       tips:['面糊要稠到可以滴落','油温控制在180°C','炸至金黄后立即浸糖浆','糖浆要温热不要滚烫','撒上芝麻增加风味']},
+      {id:'tr04',name:' Kataifi 蜜饼',en:'Kataifi',emoji:'🥮',diff:'hard',time:'150分钟',tags:['细面丝','坚果','糖浆'],
+       desc:'用细如发丝的面丝制作的蜜饼，夹着碎开心果，浇上糖浆，口感独特酥脆。',
+       video:{bvid:'BV1mu4y1H7Gm',title:'希腊甜点Kataifi奶油卷筒',author:'petruseau',duration:'6:54'},
+       tips:['Kataifi 面丝要提前解冻','刷黄油要均匀','坚果馅要铺在中间','卷紧后切段','糖浆要完全渗透']},
+      {id:'tr05',name:'土耳其软糖',en:'Turkish Delight / Lokum',emoji:'🍬',diff:'medium',time:'90分钟',tags:['明胶','糖','玫瑰'],
+       desc:'土耳其的国民糖果！柔软弹牙的果味糖块，撒上糖粉，玫瑰味和开心果味最经典。',
+       video:{bvid:'BV1d4411Z7CZ',title:'【shaziya\'s recipes】正宗土耳其软糖配方|| lokum配方',author:'方圆几几百里',duration:'271'},
+       tips:['使用玉米淀粉防粘','明胶要提前泡软','糖浆温度要精确（115°C）','加入玫瑰水或柠檬皮屑','撒糖粉/椰蓉保存']}
     ]
   },
   {
-    id:"southeast_asian", name:"东南亚甜品", nameEn:"Southeast Asian Desserts", emoji:"🌴",
-    img:"1551024609-bf78b1c0c3c7",
-    desc:"东南亚甜品以椰奶、芒果、糯米为灵魂，热带风情满满。从泰式芒果糯米饭到越南法棍，每一款都是味蕾的度假。",
+    id:'belgian', name:'比利时甜品', nameEn:'Belgian Sweets', emoji:'🇧🇪', color:9,
+    desc:'比利时是巧克力王国，华夫饼和巧克力松露举世闻名，甜品精致而浓郁。',
     desserts:[
-      {id:"sea01",name:"芒果糯米饭",en:"Mango Sticky Rice",emoji:"🥭",diff:"easy",time:"40分钟",tags:["泰式","免烤"],
-       desc:"泰国国民甜品！香甜的芒果搭配椰浆糯米饭，撒上炸绿豆和芝麻，简单却令人上瘾。",
-       img:"1551024609-bf78b1c0c3c7",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1AS4y1q7ef"}
-       ],
-       tips:["糯米要提前浸泡4小时以上","椰浆要用浓椰浆加糖煮开","芒果要选熟透的","撒上炸绿豆更香"]},
-      {id:"sea02",name:"越南法棍",en:"Bánh Mì",emoji:"🥖",diff:"medium",time:"60分钟",tags:["越南","面包"],
-       desc:"越南的国宝级三明治！酥脆的法棍夹着烤肉、腌萝卜、香菜和辣椒，东西方风味的完美融合。",
-       img:"1509440159-5d9a4a4e2e8e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV1r92MB3EZb"}
-       ],
-       tips:["法棍要外脆内软","馅料要丰富多样","酱汁用蛋黄酱+酱油+辣椒","现做现吃口感最好"]},
-      {id:"sea03",name:"椰汁西米露",en:"Coconut Sago",emoji:"🥥",diff:"easy",time:"30分钟",tags:["清凉","简单"],
-       desc:"东南亚经典甜品！Q弹的西米搭配浓郁的椰奶和芒果，冰镇后食用，是消暑的最佳选择。",
-       img:"1470124189816-2d709649f88e",
-       videos:[
-         {title:"",url:"https://www.bilibili.com/video/BV16J411D7St"}
-       ],
-       tips:["西米要水开后再下锅","煮到中间只剩小白点关火焖","椰奶用浓椰浆更香","加冰块或冷藏后食用"]}
+      {id:'be01',name:'列日华夫饼',en:'Liège Waffle',emoji:'🧇',diff:'medium',time:'120分钟',tags:['华夫饼','珍珠糖','酵母'],
+       desc:'比利时列日的街头华夫饼，面团中加入珍珠糖，烤至焦糖化，外脆内软，香气四溢。',
+       video:{bvid:'BV1s8411q7ST',title:'【Les sens ciel】外脆内软♪ 精美比利时华夫饼的制作方法~｜How to make Belgian waffles',author:'Minthe薄荷',duration:'718'},
+       tips:['珍珠糖是灵魂配料','面团要冷藏过夜','珍珠糖不要揉化','华夫饼机要充分预热','趁热吃最佳']},
+      {id:'be02',name:'布鲁塞尔华夫饼',en:'Brussels Waffle',emoji:'🧇',diff:'medium',time:'90分钟',tags:['华夫饼','蛋清','轻盈'],
+       desc:'与列日不同，布鲁塞尔华夫饼更轻盈蓬松，呈规整的方形，配奶油、草莓和巧克力酱。',
+       video:{bvid:'BV1St4y1H72N',title:'如何制作完美的比利时华夫饼',author:'Minthe薄荷',duration:'2:49'},
+       tips:['蛋白单独打发增加蓬松度','面糊要稀流动性好','华夫饼机要刷黄油','烤至金黄酥脆','配鲜奶油和水果']},
+      {id:'be03',name:'巧克力松露',en:'Chocolate Truffles',emoji:'🍫',diff:'easy',time:'60分钟',tags:['巧克力','手工','送礼'],
+       desc:'比利时巧克力工艺的精华，丝滑的甘纳许内馅裹上可可粉，入口即化。',
+       video:{bvid:'BV1GS4y1G7fz',title:'松露巧克力｜醇浓幼滑！超简单零失败配方',author:'Ohyoo_Cooking',duration:'226'},
+       tips:['使用优质黑巧克力（70%）','甘纳许要冷却至可塑','用勺子或手快速成型','滚上可可粉或坚果碎','冷藏保存']},
+      {id:'be04',name:'比利时蕾丝饼',en:'Speculoos',emoji:'🍪',diff:'easy',time:'60分钟',tags:['饼干','香料','经典'],
+       desc:'比利时和荷兰的经典香料饼干，棕色酥脆，带有肉桂、姜和豆蔻的温暖香气。',
+       video:{bvid:'BV1XwdnYtEie',title:'黄油肉桂饼干~黄油和肉桂相互融合，每一口都馥郁暖香',author:'AhKen的食谱',duration:'1:15'},
+       tips:['香料混合是关键','使用棕糖增加颜色和风味','面团要冷藏变硬再切','烤至深棕色','可以做成饼干酱（Biscoff）']},
+      {id:'be05',name:'比利时巧克力慕斯',en:'Belgian Chocolate Mousse',emoji:'🍫',diff:'medium',time:'40分钟',tags:['巧克力','奶油','免烤'],
+       desc:'使用比利时巧克力的经典法式慕斯，丝滑浓郁，入口即化，巧克力爱好者的天堂。',
+       video:{bvid:'BV1cg9uYiEBb',title:'一篇学会能照镜子的#巧克力淋面 #烘焙 #甜品',author:'做面包的阿坤',duration:'209'},
+       tips:['使用优质比利时巧克力','蛋白和蛋黄分开处理','巧克力要完全融化冷却','鲜奶油打到软峰','冷藏至少2小时']}
     ]
   }
 ];
 
-// ==================== STATE ====================
-var state = { view:"home", catId:null, dessertId:null, searchQuery:"" };
+// ==================== ROUTER ====================
+let currentView = 'home';
+let currentCat = null;
+let currentDessert = null;
+
+function navigate(view, catId, dessertId) {
+  currentView = view;
+  currentCat = catId ? CATEGORIES.find(c => c.id === catId) : null;
+  currentDessert = dessertId && currentCat ? currentCat.desserts.find(d => d.id === dessertId) : null;
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function goHome() { navigate('home'); }
+
+function handleSearch(query) {
+  if (!query.trim()) { render(); return; }
+  currentView = 'search';
+  currentCat = null;
+  currentDessert = null;
+  render(query.trim());
+}
 
 // ==================== RENDER ====================
-function render() {
-  var app = document.getElementById("app");
-  if (state.view === "home") {
-    app.innerHTML = renderHome();
-  } else if (state.view === "category") {
-    app.innerHTML = renderCategory();
-  } else if (state.view === "detail") {
-    app.innerHTML = renderDetail();
-  } else if (state.view === "search") {
-    app.innerHTML = renderSearch();
+function render(searchQuery) {
+  const app = document.getElementById('app');
+  const bc = document.getElementById('breadcrumb');
+
+  switch(currentView) {
+    case 'home':
+      bc.innerHTML = '';
+      app.innerHTML = renderHome();
+      break;
+    case 'category':
+      bc.innerHTML = `<a onclick="goHome()">🏠 首页</a> <span>›</span> <span>${currentCat.emoji} ${currentCat.name}</span>`;
+      app.innerHTML = renderCategory();
+      break;
+    case 'detail':
+      bc.innerHTML = `<a onclick="goHome()">🏠 首页</a> <span>›</span> <a onclick="navigate('category','${currentCat.id}')">${currentCat.emoji} ${currentCat.name}</a> <span>›</span> <span>${currentDessert.emoji} ${currentDessert.name}</span>`;
+      app.innerHTML = renderDetail();
+      break;
+    case 'search':
+      bc.innerHTML = `<a onclick="goHome()">🏠 首页</a> <span>›</span> <span>🔍 搜索: ${searchQuery}</span>`;
+      app.innerHTML = renderSearch(searchQuery);
+      break;
   }
-  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 function renderHome() {
-  var total = 0;
-  DATA.forEach(function(c){ total += c.desserts.length; });
-
-  var html = '<div class="container">';
-  // Hero
-  html += '<div class="home-hero">';
-  html += '<h2>🌍 探索世界甜品</h2>';
-  html += '<p>从东京的精致和果子到巴黎的马卡龙，从纽约的布朗尼到曼谷的芒果糯米饭——精选 ' + DATA.length + ' 个国家/地区、' + total + ' 款经典甜品，每款都配有详细视频教程</p>';
-  html += '<div class="home-stats">';
-  html += '<div class="stat"><div class="stat-num">' + DATA.length + '</div><div class="stat-label">国家/地区</div></div>';
-  html += '<div class="stat"><div class="stat-num">' + total + '</div><div class="stat-label">精选甜品</div></div>';
-  html += '<div class="stat"><div class="stat-num">100+</div><div class="stat-label">视频教程</div></div>';
-  html += '</div></div>';
-
-  // Category Grid
-  html += '<div class="section-title">🍰 甜品分类 · 点击探索</div>';
-  html += '<div class="cat-grid">';
-  DATA.forEach(function(cat, i) {
-    html += '<div class="cat-card animate-in" onclick="goCategory(\'' + cat.id + '\')" style="opacity:0">';
-    html += '<div class="cat-img">';
-    html += '<img src="https://images.unsplash.com/photo-' + cat.img + '?w=600&h=400&fit=crop&q=80" alt="' + cat.name + '" onerror="fallbackImg(event,\'' + cat.emoji + '\')" loading="lazy">';
-    html += '<span class="cat-emoji-overlay">' + cat.emoji + '</span>';
-    html += '<span class="cat-count-badge">' + cat.desserts.length + ' 款甜品</span>';
-    html += '</div>';
-    html += '<div class="cat-body">';
-    html += '<div class="cat-name">' + cat.name + '</div>';
-    html += '<div class="cat-name-en">' + cat.nameEn + '</div>';
-    html += '<div class="cat-desc">' + cat.desc + '</div>';
-    html += '</div>';
-    html += '<div class="cat-arrow">→</div>';
-    html += '</div>';
+  const totalDesserts = CATEGORIES.reduce((s,c) => s + c.desserts.length, 0);
+  let html = `
+    <div class="hero fade-in">
+      <h1>🍰 甜蜜烘焙学院</h1>
+      <p>跟着世界级教程，在家做出正宗甜品 — 从日式轻芝士到法式马卡龙，从意式提拉米苏到美式布朗尼</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">${CATEGORIES.length}+</div><div class="label">国家/地区</div></div>
+        <div class="hero-stat"><div class="num">${totalDesserts}+</div><div class="label">甜品种类</div></div>
+        <div class="hero-stat"><div class="num">∞</div><div class="label">学习可能</div></div>
+      </div>
+    </div>
+    <div class="section-title">🌍 选择你想学习的烘焙风格</div>
+    <div class="cat-grid">
+  `;
+  CATEGORIES.forEach((cat, i) => {
+    html += `
+      <div class="cat-card cat-color-${cat.color} fade-in fade-in-delay-${(i%3)+1}" onclick="navigate('category','${cat.id}')">
+        <span class="cat-emoji">${cat.emoji}</span>
+        <div class="cat-name">${cat.name}</div>
+        <div class="cat-name-en">${cat.nameEn}</div>
+        <div class="cat-desc">${cat.desc}</div>
+        <span class="cat-count">${cat.desserts.length} 种甜品 →</span>
+      </div>
+    `;
   });
-  html += '</div></div>';
+  html += '</div>';
   return html;
 }
 
 function renderCategory() {
-  var cat = null;
-  DATA.forEach(function(c){ if(c.id === state.catId) cat = c; });
-  if (!cat) return '<p>未找到分类</p>';
-
-  var html = '<div class="container">';
-  html += '<div class="breadcrumb"><a onclick="goHome()">🏠 首页</a> &gt; ' + cat.emoji + ' ' + cat.name + '</div>';
-  html += '<button class="back-btn" onclick="goHome()">← 返回首页</button>';
-  html += '<div class="cat-header">';
-  html += '<div class="ch-emoji">' + cat.emoji + '</div>';
-  html += '<div class="ch-name">' + cat.name + '</div>';
-  html += '<div class="ch-en">' + cat.nameEn + ' · ' + cat.desserts.length + ' 款甜品</div>';
-  html += '<div class="ch-desc">' + cat.desc + '</div>';
-  html += '</div>';
-
-  html += '<div class="section-title">📋 全部甜品 · 点击查看教程</div>';
-  html += '<div class="dessert-grid">';
-  cat.desserts.forEach(function(d) {
-    var diffClass = "diff-" + d.diff;
-    var diffText = d.diff === "easy" ? "🟢简单" : d.diff === "medium" ? "🟡中等" : d.diff === "hard" ? "🔴困难" : "🟣大师";
-    html += '<div class="dessert-card animate-in" onclick="goDetail(\'' + cat.id + '\',\'' + d.id + '\')" style="opacity:0">';
-    html += '<div class="dc-img">';
-    html += '<img src="https://images.unsplash.com/photo-' + d.img + '?w=500&h=400&fit=crop&q=80" alt="' + d.name + '" onerror="fallbackImg(event,\'' + d.emoji + '\')" loading="lazy">';
-    html += '<span class="dc-emoji">' + d.emoji + '</span>';
-    html += '<span class="diff-badge ' + diffClass + '">' + diffText + '</span>';
-    html += '</div>';
-    html += '<div class="dc-body">';
-    html += '<div class="dc-name">' + d.name + '</div>';
-    html += '<div class="dc-en">' + d.en + '</div>';
-    html += '<div class="dc-desc">' + d.desc + '</div>';
-    html += '<div class="dc-tags">';
-    html += '<span class="time-tag">⏱ ' + d.time + '</span>';
-    d.tags.forEach(function(t){ html += '<span>' + t + '</span>'; });
-    html += '</div></div></div>';
+  const cat = currentCat;
+  const bgColors = ['#fce4ec','#e1f5fe','#e8f8f0','#fff3e0','#f3e5f5','#e3f2fd','#e0f2f1','#fbe9e7','#f1f8e9','#fffde7'];
+  const bg = bgColors[cat.color % bgColors.length];
+  let html = `
+    <div class="hero fade-in" style="padding:40px 20px 24px">
+      <div style="font-size:4em;margin-bottom:12px">${cat.emoji}</div>
+      <h1 style="font-size:2em">${cat.name}</h1>
+      <p style="font-size:1em;color:var(--text-light)">${cat.nameEn} · ${cat.desserts.length} 种甜品</p>
+      <p style="margin-top:12px;max-width:600px;margin-left:auto;margin-right:auto">${cat.desc}</p>
+    </div>
+    <div class="section-title">📋 ${cat.name}甜品列表</div>
+    <div class="dessert-grid">
+  `;
+  cat.desserts.forEach((d, i) => {
+    const diffClass = d.diff === 'easy' ? 'diff-easy' : d.diff === 'medium' ? 'diff-medium' : d.diff === 'hard' ? 'diff-hard' : 'diff-master';
+    const diffText = d.diff === 'easy' ? '🟢 简单' : d.diff === 'medium' ? '🟡 中等' : d.diff === 'hard' ? '🔴 困难' : '🟣 大师';
+    html += `
+      <div class="dessert-card fade-in" style="animation-delay:${i*0.05}s" onclick="navigate('detail','${cat.id}','${d.id}')">
+        <div class="dessert-img" style="background:linear-gradient(135deg,${bg},${bg}dd)">${d.emoji}</div>
+        <div class="dessert-info">
+          <div class="dessert-name">${d.name}</div>
+          <div class="dessert-name-en">${d.en}</div>
+          <div class="dessert-desc">${d.desc}</div>
+          <div class="dessert-meta">
+            <span class="diff ${diffClass}">${diffText}</span>
+            <span class="dessert-tag">⏱ ${d.time}</span>
+            ${d.tags.slice(0,2).map(t => `<span class="dessert-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
   });
-  html += '</div></div>';
+  html += '</div>';
   return html;
 }
 
 function renderDetail() {
-  var cat = null, dessert = null;
-  DATA.forEach(function(c){
-    if(c.id === state.catId) {
-      cat = c;
-      c.desserts.forEach(function(d){ if(d.id === state.dessertId) dessert = d; });
-    }
-  });
-  if (!cat || !dessert) return '<p>未找到甜品</p>';
-  var diffClass = "diff-" + dessert.diff;
-  var diffText = dessert.diff === "easy" ? "🟢简单" : dessert.diff === "medium" ? "🟡中等" : dessert.diff === "hard" ? "🔴困难" : "🟣大师";
+  const d = currentDessert;
+  const cat = currentCat;
+  const diffClass = d.diff === 'easy' ? 'diff-easy' : d.diff === 'medium' ? 'diff-medium' : d.diff === 'hard' ? 'diff-hard' : 'diff-master';
+  const diffText = d.diff === 'easy' ? '🟢 简单' : d.diff === 'medium' ? '🟡 中等' : d.diff === 'hard' ? '🔴 困难' : '🟣 大师级';
 
-  var html = '<div class="container">';
-  html += '<div class="breadcrumb"><a onclick="goHome()">🏠 首页</a> &gt; <a onclick="goCategory(\'' + cat.id + '\')">' + cat.emoji + ' ' + cat.name + '</a> &gt; ' + dessert.name + '</div>';
-  html += '<button class="back-btn" onclick="goCategory(\'' + cat.id + '\')">← 返回' + cat.name + '列表</button>';
+  let html = `
+    <div class="detail-page fade-in">
+      <div class="back-btn" onclick="navigate('category','${cat.id}')">← 返回${cat.name}列表</div>
 
-  // Hero
-  html += '<div class="detail-hero">';
-  html += '<div class="dh-img"><img src="https://images.unsplash.com/photo-' + dessert.img + '?w=300&h=300&fit=crop&q=80" alt="' + dessert.name + '" onerror="fallbackImg(event,\'' + dessert.emoji + '\')"></div>';
-  html += '<div class="dh-name">' + dessert.name + '</div>';
-  html += '<div class="dh-en">' + dessert.en + ' · ' + cat.name + '</div>';
-  html += '<div class="dh-badges">';
-  html += '<span class="' + diffClass + '">' + diffText + '</span>';
-  html += '<span style="background:#E3F2FD;color:#1565C0">⏱ ' + dessert.time + '</span>';
-  dessert.tags.forEach(function(t){ html += '<span style="background:#F3E5F5;color:#7B1FA2">' + t + '</span>'; });
-  html += '</div>';
-  html += '<div class="dh-desc">' + dessert.desc + '</div>';
-  html += '</div>';
+      <div class="detail-hero">
+        <div class="detail-emoji">${d.emoji}</div>
+        <div class="detail-title">${d.name}</div>
+        <div class="detail-title-en">${d.en} · ${cat.name}</div>
+        <div class="detail-badges">
+          <span class="diff ${diffClass}" style="font-size:0.9em;padding:6px 16px">${diffText}</span>
+          <span class="dessert-tag" style="font-size:0.9em;padding:6px 16px">⏱ ${d.time}</span>
+          ${d.tags.map(t => `<span class="dessert-tag" style="font-size:0.9em;padding:6px 16px">${t}</span>`).join('')}
+        </div>
+        <div class="detail-desc">${d.desc}</div>
+      </div>
 
-  // Videos
-  if (dessert.videos && dessert.videos.length > 0) {
-  html += '<div class="video-section">';
-  html += '<h3>🎬 视频教程（点击前往B站观看）</h3>';
-  dessert.videos.forEach(function(v) {
-    html += '<a href="' + v.url + '" target="_blank" class="video-link">';
-    html += '<div class="vl-thumb"><div class="vl-play">▶</div></div>';
-    html += '<div class="vl-info">';
-    html += '<div class="vl-title">' + v.title + '</div>';
-    html += '<div class="vl-url">' + v.url + '</div>';
-    html += '</div>';
-    html += '<span class="vl-go">↗</span>';
-    html += '</a>';
-  });
-  html += '</div>';
-  }
+      <div class="detail-section">
+        <h3><span class="icon">🎬</span> B站教学视频</h3>
+        ${d.video ? `
+        <a href="https://www.bilibili.com/video/${d.video.bvid}" target="_blank" class="video-card">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#00a1d6,#fb7299)">▶️</div>
+          <div class="video-info">
+            <div class="video-title">📺 ${d.video.title}</div>
+            <div class="video-desc">UP主: ${d.video.author} · 时长: ${d.video.duration} · 点击前往B站观看</div>
+          </div>
+        </a>` : `
+        <div style="text-align:center;padding:30px;color:var(--text-light)">
+          <div style="font-size:2em;margin-bottom:8px">🔍</div>
+          <p>暂未找到匹配的B站教学视频</p>
+          <a href="https://search.bilibili.com/all?keyword=${encodeURIComponent(d.name+' '+d.en+' 教程')}" target="_blank" style="color:var(--pink-dark);text-decoration:underline">去B站搜索「${d.name}」→</a>
+        </div>`}
+      </div>
 
-  // Tips
-  if (dessert.tips && dessert.tips.length > 0) {
-    html += '<div class="tips-section">';
-    html += '<h3>💡 制作小贴士</h3>';
-    html += '<ul>';
-    dessert.tips.forEach(function(t){ html += '<li>' + t + '</li>'; });
-    html += '</ul></div>';
-  }
+      <div class="detail-section">
+        <h3><span class="icon">💡</span> 制作小贴士</h3>
+        <ul class="tip-list">
+          ${d.tips.map(t => `<li>${t}</li>`).join('')}
+        </ul>
+      </div>
 
-  html += '</div>';
+      <div class="detail-section">
+        <h3><span class="icon">📖</span> 学习建议</h3>
+        <ul class="tip-list">
+          <li>先完整观看一遍视频，了解整体流程</li>
+          <li>提前准备好所有材料和工具</li>
+          <li>严格按照配方比例，不要随意更改</li>
+          <li>第一次做建议选择"简单"难度的甜品</li>
+          <li>失败是正常的！多试几次就能掌握</li>
+        </ul>
+      </div>
+
+      <div style="text-align:center;padding:20px">
+        <button onclick="navigate('category','${cat.id}')" style="
+          background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+          color:#fff;border:none;padding:14px 36px;border-radius:30px;
+          font-size:1em;font-family:inherit;cursor:pointer;
+          box-shadow:0 4px 16px rgba(233,30,99,0.3);
+          transition:all 0.2s;
+        " onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+          ← 继续学习${cat.name}其他甜品
+        </button>
+      </div>
+    </div>
+  `;
   return html;
 }
 
-function renderSearch() {
-  var q = state.searchQuery.toLowerCase();
-  var results = [];
-  DATA.forEach(function(cat) {
-    cat.desserts.forEach(function(d) {
-      var text = (d.name + d.en + d.desc + cat.name + cat.nameEn + d.tags.join("")).toLowerCase();
-      if (text.indexOf(q) !== -1) {
-        results.push({ cat: cat, dessert: d });
+function renderSearch(query) {
+  const q = query.toLowerCase();
+  let results = [];
+  CATEGORIES.forEach(cat => {
+    cat.desserts.forEach(d => {
+      if (d.name.toLowerCase().includes(q) || d.en.toLowerCase().includes(q) ||
+          d.tags.some(t => t.toLowerCase().includes(q)) ||
+          cat.name.includes(q) || cat.nameEn.toLowerCase().includes(q)) {
+        results.push({...d, catId: cat.id, catName: cat.name, catEmoji: cat.emoji});
       }
     });
   });
 
-  var html = '<div class="container">';
-  html += '<div class="breadcrumb"><a onclick="goHome()">🏠 首页</a> &gt; 搜索结果</div>';
-  html += '<p class="search-info">搜索 "<b>' + state.searchQuery + '</b>" 找到 <b style="color:#EC407A">' + results.length + '</b> 个相关甜品</p>';
+  let html = `
+    <div class="hero fade-in" style="padding:30px 20px 20px">
+      <h1 style="font-size:1.8em">🔍 搜索结果</h1>
+      <p style="font-size:0.95em;color:var(--text-light)">找到 ${results.length} 个相关甜品</p>
+    </div>
+  `;
   if (results.length === 0) {
-    html += '<div class="search-empty"><div class="se-emoji">😢</div><p>没有找到相关甜品，试试其他关键词吧</p></div>';
+    html += `<div style="text-align:center;padding:60px 20px;color:var(--text-light)"><div style="font-size:4em;margin-bottom:16px">😢</div><p>没有找到相关甜品，试试其他关键词吧</p></div>`;
   } else {
     html += '<div class="dessert-grid">';
-    results.forEach(function(r) {
-      var d = r.dessert;
-      var cat = r.cat;
-      var diffClass = "diff-" + d.diff;
-      var diffText = d.diff === "easy" ? "🟢简单" : d.diff === "medium" ? "🟡中等" : d.diff === "hard" ? "🔴困难" : "🟣大师";
-      html += '<div class="dessert-card animate-in" onclick="goDetail(\'' + cat.id + '\',\'' + d.id + '\')" style="opacity:0">';
-      html += '<div class="dc-img">';
-      html += '<img src="https://images.unsplash.com/photo-' + d.img + '?w=500&h=400&fit=crop&q=80" alt="' + d.name + '" onerror="fallbackImg(event,\'' + d.emoji + '\')" loading="lazy">';
-      html += '<span class="dc-emoji">' + d.emoji + '</span>';
-      html += '<span class="diff-badge ' + diffClass + '">' + diffText + '</span>';
-      html += '</div>';
-      html += '<div class="dc-body">';
-      html += '<div class="dc-name">' + cat.emoji + ' ' + d.name + '</div>';
-      html += '<div class="dc-en">' + d.en + ' · ' + cat.name + '</div>';
-      html += '<div class="dc-desc">' + d.desc + '</div>';
-      html += '<div class="dc-tags"><span class="time-tag">⏱ ' + d.time + '</span></div>';
-      html += '</div></div>';
+    results.forEach((d, i) => {
+      const diffClass = d.diff === 'easy' ? 'diff-easy' : d.diff === 'medium' ? 'diff-medium' : d.diff === 'hard' ? 'diff-hard' : 'diff-master';
+      const diffText = d.diff === 'easy' ? '🟢 简单' : d.diff === 'medium' ? '🟡 中等' : d.diff === 'hard' ? '🔴 困难' : '🟣 大师';
+      html += `
+        <div class="dessert-card fade-in" style="animation-delay:${i*0.05}s" onclick="navigate('detail','${d.catId}','${d.id}')">
+          <div class="dessert-img" style="background:linear-gradient(135deg,var(--cream-dark),var(--pink-light))">${d.emoji}</div>
+          <div class="dessert-info">
+            <div class="dessert-name">${d.catEmoji} ${d.name}</div>
+            <div class="dessert-name-en">${d.en} · ${d.catName}</div>
+            <div class="dessert-desc">${d.desc}</div>
+            <div class="dessert-meta">
+              <span class="diff ${diffClass}">${diffText}</span>
+              <span class="dessert-tag">⏱ ${d.time}</span>
+            </div>
+          </div>
+        </div>
+      `;
     });
     html += '</div>';
   }
-  html += '</div>';
   return html;
 }
 
-// ==================== NAVIGATION ====================
-function goHome() {
-  state.view = "home"; state.catId = null; state.dessertId = null;
-  document.getElementById("searchInput").value = "";
-  render();
-}
-function goCategory(catId) {
-  state.view = "category"; state.catId = catId; state.dessertId = null;
-  render();
-}
-function goDetail(catId, dessertId) {
-  state.view = "detail"; state.catId = catId; state.dessertId = dessertId;
-  render();
-}
-function doSearch() {
-  var q = document.getElementById("searchInput").value.trim();
-  if (!q) return;
-  state.view = "search"; state.searchQuery = q;
-  render();
-}
-
 // ==================== INIT ====================
-window.addEventListener('load', function() {
-  setTimeout(function() {
-    document.getElementById('loader').classList.add('hide');
-  }, 600);
-  render();
-});
+render();
 </script>
 </body>
 </html>
